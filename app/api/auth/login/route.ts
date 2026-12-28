@@ -1,14 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSessionToken, sessionCookieName, sessionDurationSeconds } from "@/lib/auth";
+import { createSessionToken, hasValidOrigin, sessionCookieName, sessionDurationSeconds } from "@/lib/auth";
 import { findUserByUsername, verifyUserPassword } from "@/lib/db";
 
 export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
-  const origin = request.headers.get("origin");
-  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0].trim();
-  const requestHost = forwardedHost || request.headers.get("host") || request.nextUrl.host;
-  if (origin) {
-    try {
+  if (!hasValidOrigin(request)) return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
+  try {
       if (new URL(origin).host !== requestHost) {
         return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
       }
