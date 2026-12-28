@@ -50,7 +50,7 @@ export async function parseFreightSpreadsheet(file: File): Promise<Freight[]> {
   if (extension === "csv") {
     worksheet = await workbook.csv.read(Readable.from([buffer]), { dateFormats: ["DD/MM/YYYY", "YYYY-MM-DD"] });
   } else {
-    await workbook.xlsx.load(buffer);
+    await workbook.xlsx.load(buffer as Parameters<typeof workbook.xlsx.load>[0]);
     worksheet = workbook.worksheets[0];
   }
 
