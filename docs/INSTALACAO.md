@@ -5,7 +5,8 @@
 - Next.js atende a interface e a API.
 - SQLite armazena os fretes no arquivo definido por `DATABASE_PATH`.
 - A API `GET /api/fretes` consulta os registros persistidos.
-- A API `POST /api/fretes` importa uma lista e atualiza registros pela chave `solicitacao`, sem duplicar.
+- A API `POST /api/fretes` recebe arquivos `.xlsx` ou `.csv`, valida as linhas no servidor e atualiza registros pela chave `solicitacao`, sem duplicar.
+- A API `POST /api/fretes/export` gera um arquivo Excel com os registros filtrados na tela.
 - A proteção de acesso usa o proxy do Next.js 16 e uma verificação adicional nos handlers da API, com autenticação HTTP Basic configurada no servidor por `APP_USER` e `APP_PASSWORD`.
 
 ## Requisitos do servidor
@@ -17,7 +18,7 @@ Node.js compatível com a versão de Next.js do projeto e armazenamento local pe
 1. Copie `.env.example` para `.env`.
 2. Defina `APP_USER` e uma senha forte em `APP_PASSWORD`.
 3. Defina `DATABASE_PATH` para um diretório persistente e com permissão de escrita pelo usuário do serviço.
-4. Instale dependências com `npm install`.
+4. Instale dependências com `npm install`. O processamento das planilhas é feito no servidor com `exceljs-community`; o navegador não interpreta arquivos enviados.
 5. Execute `npm run build` e, se aprovado, `npm start`.
 6. Restrinja o acesso à rede corporativa e publique somente atrás de HTTPS quando houver acesso fora da rede local.
 
