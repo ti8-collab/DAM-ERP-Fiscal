@@ -6,7 +6,7 @@
 - SQLite armazena os fretes no arquivo definido por `DATABASE_PATH`.
 - A API `GET /api/fretes` consulta os registros persistidos.
 - A API `POST /api/fretes` importa uma lista e atualiza registros pela chave `solicitacao`, sem duplicar.
-- A proteção de acesso usa autenticação HTTP Basic configurada no servidor por `APP_USER` e `APP_PASSWORD`.
+- A proteção de acesso usa o proxy do Next.js 16 e uma verificação adicional nos handlers da API, com autenticação HTTP Basic configurada no servidor por `APP_USER` e `APP_PASSWORD`.
 
 ## Requisitos do servidor
 
