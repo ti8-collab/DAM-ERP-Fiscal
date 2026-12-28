@@ -43,3 +43,32 @@
 .simple-login-card footer strong{color:#b9cbbf;font-size:10px;font-weight:600}
 .simple-login-card footer span{color:#71877a;font-size:9px;letter-spacing:.7px}
 @media(max-width:480px){.simple-login-card{padding:24px 20px}.webler-login-logo{width:142px;height:146px}}
+
+/* Logo oficial fornecida e controles de administração */
+.sidebar-webler-logo{width:46px;height:48px;object-fit:contain;flex-shrink:0}
+.users-logo{width:42px;height:44px;object-fit:contain;flex-shrink:0}
+.users-panel form select,.user-modal form select{height:42px;border:1px solid #30483a;border-radius:7px;background:#08120c;color:#edf5ef;padding:0 10px;font:11px "DM Sans",sans-serif;outline:0}
+.users-permissions{margin-top:20px;padding:13px;border:1px solid #294332;border-radius:8px;background:#0a160f}
+.users-permissions>b{display:flex;align-items:center;gap:7px;color:#8bd9a8;font-size:10px}
+.users-permissions p{margin:9px 0 0;color:#91a095;font-size:9px;line-height:1.5}
+.users-permissions strong{color:#d4e5d9}
+.user-role.manager{background:#243321;color:#c0df91}
+.user-role.reader{background:#1b2a35;color:#9fc5df}
+.user-actions{display:flex;gap:5px;flex:0 0 auto!important}
+.user-actions button,.user-modal header button{width:30px;height:30px;border:1px solid #31513c;border-radius:6px;background:#14251a;color:#9bdbaf;display:grid;place-items:center;cursor:pointer}
+.user-actions button:last-child{color:#e59a91;border-color:#68403b;background:#2b1a18}
+.user-actions button:hover,.user-modal header button:hover{filter:brightness(1.2)}
+.user-disabled{opacity:.55}
+.user-modal-backdrop{position:fixed;z-index:20;inset:0;display:grid;place-items:center;padding:18px;background:#000b;backdrop-filter:blur(5px)}
+.user-modal{width:min(100%,460px);max-height:90vh;overflow:auto;background:#102017;border:1px solid #396349;border-radius:13px;padding:22px;box-shadow:0 24px 90px #000b}
+.user-modal>header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.user-modal>header b,.user-modal>header small{display:block}
+.user-modal>header b{font:700 15px Manrope,sans-serif;color:#eef5ef}
+.user-modal>header small{margin-top:4px;font-size:10px;color:#91a095}
+.user-modal form{display:grid;gap:9px}
+.user-modal form label{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:10px;color:#c5d2c9;font-weight:700}
+.user-modal form input{height:42px;border:1px solid #30483a;border-radius:7px;background:#08120c;color:#edf5ef;padding:0 12px;outline:0;font:12px "DM Sans",sans-serif}
+.user-modal form input:focus,.user-modal form select:focus{border-color:#38bd72;box-shadow:0 0 0 3px #38bd721a}
+.user-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:10px}
+.users-cancel{height:43px;padding:0 16px;border:1px solid #365342;border-radius:7px;background:#14251a;color:#c5d2c9;font:600 11px "DM Sans",sans-serif;cursor:pointer}
+@media(max-width:520px){.user-row{flex-wrap:wrap}.user-main{min-width:calc(100% - 60px)}.user-role{margin-left:45px}.user-actions{margin-left:auto}}
