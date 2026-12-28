@@ -33,3 +33,10 @@ Construir uma aplicação de acompanhamento de fretes que permita importar plani
 ## Regra de implementação
 
 Não declarar testes, integrações, deploys ou validações que não tenham sido realmente executados. Registrar limitações e decisões técnicas. Priorizar mudanças pequenas, revisáveis e seguras.
+
+
+## Persistência e execução
+
+A aplicação usa SQLite no servidor e API própria para compartilhar registros entre os usuários conectados ao mesmo servidor. Consulte [docs/INSTALACAO.md](docs/INSTALACAO.md) antes de publicar. Configure `APP_USER`, `APP_PASSWORD` e `DATABASE_PATH` a partir de `.env.example`. O arquivo de banco deve ficar em armazenamento persistente no servidor; esta configuração não é adequada a hospedagem serverless/efêmera.
+
+**Estado:** interface e endpoints de persistência adicionados ao repositório. Build, teste de importação e deploy ainda precisam ser executados em ambiente Node com as dependências instaladas. Integração com UnySistem e contas individuais ainda não estão implementadas.
