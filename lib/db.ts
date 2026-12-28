@@ -71,7 +71,7 @@ export function updateUser(input: { id: string; username: string; displayName: s
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
   if (displayName.length < 3 || displayName.length > 80) throw new Error("Informe o nome completo (até 80 caracteres).");
   if (!["admin", "manager", "reader"].includes(input.accessLevel)) throw new Error("Nível de acesso inválido.");
-  if (input.password !== undefined && (input.password.length < 10 || input.password.length > 128)) throw new Error("A nova senha deve ter entre 10 e 128 caracteres.");
+  if (input.password !== undefined && (input.password.length < 1 || input.password.length > 128)) throw new Error("A senha deve ter entre 1 e 128 caracteres.");
   if (input.accessLevel === "admin") db.prepare("UPDATE users SET role='admin' WHERE id=?").run(input.id);
   else db.prepare("UPDATE users SET role='user' WHERE id=?").run(input.id);
   if (input.password) {
@@ -96,12 +96,12 @@ export function createUser(input: { username: string; displayName: string; passw
   const displayName = input.displayName.trim();
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
   if (displayName.length < 3 || displayName.length > 80) throw new Error("Informe o nome completo (até 80 caracteres).");
-  if (input.password.length < 10 || input.password.length > 128) throw new Error("A senha deve ter entre 10 e 128 caracteres.");
+  if (input.password.length < 1 || input.password.length > 128) throw new Error("A senha deve ter entre 1 e 128 caracteres.");
   const id = randomBytes(16).toString("hex");
   const accessLevel = input.accessLevel || "reader";
-  if (!["manager", "reader"].includes(accessLevel)) throw new Error("Nível de acesso inválido para novo usuário.");
-  db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level, allow_password_change) VALUES (?, ?, ?, ?, 'user', ?, ?)")
-    .run(id, username, displayName, hashPassword(input.password), accessLevel, input.allowPasswordChange === false ? 0 : 1);
+  if (!["admin", "manager", "reader"].includes(accessLevel)) throw new Error("Nível de acesso inválido para novo usuário.");
+  db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level, allow_password_change) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .run(id, username, displayName, hashPassword(input.password), accessLevel === "admin" ? "admin" : "user", accessLevel, input.allowPasswordChange === false ? 0 : 1);
   return getUserById(id)!;
 }
 function bootstrapFirstAdmin() {
@@ -162,6 +162,6 @@ export function changeOwnPassword(id: string, currentPassword: string, newPasswo
   if (!row) throw new Error("Conta não encontrada.");
   if (!row.allow_password_change) throw new Error("A alteração de senha não está liberada para esta conta. Solicite ao administrador.");
   if (!verifyUserPassword(currentPassword,row.password_hash)) throw new Error("A senha atual está incorreta.");
-  if (newPassword.length < 10 || newPassword.length > 128) throw new Error("A nova senha deve ter entre 10 e 128 caracteres.");
+  if (newPassword.length < 1 || newPassword.length > 128) throw new Error("A senha deve ter entre 1 e 128 caracteres.");
   db.prepare("UPDATE users SET password_hash=? WHERE id=?").run(hashPassword(newPassword),id);
 }
