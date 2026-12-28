@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { listFreights, upsertFreights } from "@/lib/db";
+import { listFreights, upsertFreights, updateFreightStatus, type FreightStatus } from "@/lib/db";
 import { isAuthorized } from "@/lib/auth";
 
 export const runtime = "nodejs";
@@ -28,6 +28,27 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ...result, Count: result.records.length });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Não foi possível importar os fretes.";
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
+}
+
+
+export async function PATCH(request: NextRequest) {
+  if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) {
+    return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
+  }
+  try {
+    const body = await request.json();
+    const solicitacao = String(body?.solicitacao ?? "").trim();
+    const status = String(body?.status ?? "") as FreightStatus;
+    if (!solicitacao) return NextResponse.json({ error: "Solicitação não informada." }, { status: 400 });
+    const record = updateFreightStatus(solicitacao, status);
+    if (!record) return NextResponse.json({ error: "Solicitação não encontrada." }, { status: 404 });
+    return NextResponse.json({ record });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Não foi possível atualizar o status.";
     return NextResponse.json({ error: message }, { status: 400 });
   }
 }
