@@ -32,11 +32,32 @@ db.exec(`
 `);
 
 export type AppRole = "admin" | "user";
-export type AccessLevel = "admin" | "manager" | "reader";
+export type AccessLevel = "admin" | "supervisor" | "manager" | "reader";
 export type AppUser = { id: string; username: string; displayName: string; role: AppRole; accessLevel: AccessLevel; active: boolean; allowPasswordChange: boolean };
 type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; access_level?: AccessLevel; active: number; allow_password_change?: number };
 try { db.exec("ALTER TABLE users ADD COLUMN access_level TEXT NOT NULL DEFAULT 'reader' CHECK(access_level IN ('admin','manager','reader'))"); } catch {}
 try { db.exec("ALTER TABLE users ADD COLUMN allow_password_change INTEGER NOT NULL DEFAULT 1"); } catch {}
+// Migra bancos antigos cujo CHECK ainda não aceitava o novo nível Supervisor.
+const usersTableSql = (db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get() as {sql:string}|undefined)?.sql || "";
+if (usersTableSql.includes("CHECK(access_level IN ('admin','manager','reader'))")) {
+  db.exec(`
+    BEGIN;
+    CREATE TABLE users_new (
+      id TEXT PRIMARY KEY, username TEXT NOT NULL COLLATE NOCASE UNIQUE,
+      display_name TEXT NOT NULL, password_hash TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'user' CHECK(role IN ('admin','user')),
+      active INTEGER NOT NULL DEFAULT 1,
+      allow_password_change INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      access_level TEXT NOT NULL DEFAULT 'reader'
+    );
+    INSERT INTO users_new (id, username, display_name, password_hash, role, active, allow_password_change, created_at, access_level)
+      SELECT id, username, display_name, password_hash, role, active, allow_password_change, created_at, access_level FROM users;
+    DROP TABLE users;
+    ALTER TABLE users_new RENAME TO users;
+    COMMIT;
+  `);
+}
 db.exec("UPDATE users SET access_level='admin' WHERE role='admin' AND access_level!='admin'");
 
 function publicUser(row: UserRow): AppUser {
@@ -70,7 +91,7 @@ export function updateUser(input: { id: string; username: string; displayName: s
   const displayName = input.displayName.trim();
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
   if (displayName.length < 3 || displayName.length > 80) throw new Error("Informe o nome completo (até 80 caracteres).");
-  if (!["admin", "manager", "reader"].includes(input.accessLevel)) throw new Error("Nível de acesso inválido.");
+  if (!["admin", "supervisor", "manager", "reader"].includes(input.accessLevel)) throw new Error("Nível de acesso inválido.");
   if (input.password !== undefined && (input.password.length < 1 || input.password.length > 128)) throw new Error("A senha deve ter entre 1 e 128 caracteres.");
   if (input.accessLevel === "admin") db.prepare("UPDATE users SET role='admin' WHERE id=?").run(input.id);
   else db.prepare("UPDATE users SET role='user' WHERE id=?").run(input.id);
@@ -99,7 +120,7 @@ export function createUser(input: { username: string; displayName: string; passw
   if (input.password.length < 1 || input.password.length > 128) throw new Error("A senha deve ter entre 1 e 128 caracteres.");
   const id = randomBytes(16).toString("hex");
   const accessLevel = input.accessLevel || "reader";
-  if (!["admin", "manager", "reader"].includes(accessLevel)) throw new Error("Nível de acesso inválido para novo usuário.");
+  if (!["admin", "supervisor", "manager", "reader"].includes(accessLevel)) throw new Error("Nível de acesso inválido para novo usuário.");
   db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level, allow_password_change) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .run(id, username, displayName, hashPassword(input.password), accessLevel === "admin" ? "admin" : "user", accessLevel, input.allowPasswordChange === false ? 0 : 1);
   return getUserById(id)!;
