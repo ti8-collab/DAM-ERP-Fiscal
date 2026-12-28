@@ -1,17 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { countActiveAdmins, deactivateUser, getUserRecord, updateUser, type AccessLevel } from "@/lib/db";
-import { getSessionUser, isAdmin } from "@/lib/auth";
+import { getSessionUser, hasValidOrigin, isAdmin } from "@/lib/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ id: string }> };
-function validOrigin(request: NextRequest) {
-  const origin = request.headers.get("origin");
-  return !origin || origin === request.nextUrl.origin;
-}
 export async function PATCH(request: NextRequest, context: Context) {
   if (!isAdmin(request)) return NextResponse.json({error:"Apenas administradores podem alterar contas."},{status:403});
-  if (!validOrigin(request)) return NextResponse.json({error:"Origem não autorizada."},{status:403});
+  if (!hasValidOrigin(request)) return NextResponse.json({error:"Origem não autorizada."},{status:403});
   try {
     const {id}=await context.params;
     const current=getUserRecord(id);
