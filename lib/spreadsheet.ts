@@ -82,7 +82,7 @@ export async function parseFreightSpreadsheet(file: File): Promise<Freight[]> {
       valor: numberValue(getCell(row, ["valor", "valordofrete"])),
       dataSolicitacao: dateValue(getCell(row, ["datasolicitacao", "data"])),
       responsavel: stringValue(getCell(row, ["responsavel", "solicitante"])),
-      status: (status || "Pendente") as FreightStatus,
+      status: status as FreightStatus,
       dataAtualizacao: dateValue(getCell(row, ["dataatualizacao", "atualizacao"])) || new Date().toISOString().slice(0, 10),
       observacoes: stringValue(getCell(row, ["observacoes", "observacao"])),
     } satisfies Freight;
