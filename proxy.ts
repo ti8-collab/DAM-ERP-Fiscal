@@ -35,7 +35,7 @@ export function proxy(request: NextRequest) {
 
   return new NextResponse("Autenticação necessária.", {
     status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="DΛM ERP Fiscal", charset="UTF-8"' },
+    headers: { "WWW-Authenticate": 'Basic realm="DAM ERP Fiscal", charset="UTF-8"' },
   });
 }
 
