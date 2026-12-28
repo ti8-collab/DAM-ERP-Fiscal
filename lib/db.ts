@@ -66,15 +66,17 @@ export function upsertFreights(input: unknown): { imported: number; records: Fre
     const row = item as Record<string, unknown>;
     const solicitacao = String(row.solicitacao ?? "").trim().slice(0, 120);
     if (!solicitacao) throw new Error(`Registro ${index + 1}: solicitação é obrigatória.`);
-    const rawStatus = String(row.status ?? "Pendente").trim();
-    if (!allowedStatuses.includes(rawStatus as FreightStatus)) throw new Error(`Registro ${index + 1}: status inválido.`);
+    const rawStatus = String(row.status ?? "").trim();
+    if (rawStatus && !allowedStatuses.includes(rawStatus as FreightStatus)) throw new Error(`Registro ${index + 1}: status inválido.`);
+    const existing = db.prepare("SELECT status FROM freights WHERE solicitacao = ?").get(solicitacao) as { status: FreightStatus } | undefined;
+    const status = (rawStatus || existing?.status || "Pendente") as FreightStatus;
     const valor = Number(row.valor ?? 0);
     if (!Number.isFinite(valor) || valor < 0) throw new Error(`Registro ${index + 1}: valor inválido.`);
     const str = (key: string, max = 500) => String(row[key] ?? "").trim().slice(0, max);
     return {
       solicitacao, transportadora: str("transportadora"), origem: str("origem"), destino: str("destino"),
       valor, dataSolicitacao: str("dataSolicitacao", 30), responsavel: str("responsavel"),
-      status: rawStatus as FreightStatus, dataAtualizacao: str("dataAtualizacao", 30), observacoes: str("observacoes", 2000),
+      status, dataAtualizacao: str("dataAtualizacao", 30), observacoes: str("observacoes", 2000),
     };
   });
   const saveAll = db.transaction((rows: Freight[]) => rows.forEach(row => upsert.run(row)));
