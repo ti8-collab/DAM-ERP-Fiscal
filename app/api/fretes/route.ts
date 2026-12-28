@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listFreights, upsertFreights, updateFreightStatus, type FreightStatus } from "@/lib/db";
-import { canManageFreights, isAuthorized } from "@/lib/auth";
+import { canManageFreights, hasValidOrigin, isAuthorized } from "@/lib/auth";
 import { parseFreightSpreadsheet } from "@/lib/spreadsheet";
 
 export const runtime = "nodejs";
@@ -20,8 +20,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   if (!canManageFreights(request)) return NextResponse.json({ error: "Seu nível de acesso permite apenas consultar os fretes." }, { status: 403 });
-  const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin) {
+  if (!hasValidOrigin(request)) {
     return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
   }
   try {
