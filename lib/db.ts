@@ -81,3 +81,12 @@ export function upsertFreights(input: unknown): { imported: number; records: Fre
   saveAll(normalized);
   return { imported: normalized.length, records: listFreights() };
 }
+
+
+export function updateFreightStatus(solicitacao: string, status: FreightStatus): Freight | undefined {
+  if (!allowedStatuses.includes(status)) throw new Error("Status inválido.");
+  db.prepare("UPDATE freights SET status = ?, dataAtualizacao = ?, updatedAt = CURRENT_TIMESTAMP WHERE solicitacao = ?")
+    .run(status, new Date().toISOString().slice(0, 10), solicitacao);
+  return db.prepare("SELECT solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes FROM freights WHERE solicitacao = ?")
+    .get(solicitacao) as Freight | undefined;
+}
