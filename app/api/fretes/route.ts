@@ -45,8 +45,7 @@ export async function POST(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   if (!canManageFreights(request)) return NextResponse.json({ error: "Seu nível de acesso não permite alterar os fretes." }, { status: 403 });
-  const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin) {
+  if (!hasValidOrigin(request)) {
     return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
   }
   try {
