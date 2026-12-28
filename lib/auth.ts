@@ -38,7 +38,11 @@ export function isAuthorized(request: NextRequest) {
   return getSessionUser(request) !== null;
 }
 export function isAdmin(request: NextRequest) {
-  return getSessionUser(request)?.role === "admin";
+  return getSessionUser(request)?.accessLevel === "admin";
+}
+export function canManageUsers(request: NextRequest) {
+  const level = getSessionUser(request)?.accessLevel;
+  return level === "admin" || level === "supervisor";
 }
 
 // Reverse proxies (como o Railway) podem expor um host/protocolo público
