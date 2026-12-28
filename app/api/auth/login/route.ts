@@ -5,7 +5,17 @@ import { findUserByUsername, verifyUserPassword } from "@/lib/db";
 export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin) return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0].trim();
+  const requestHost = forwardedHost || request.headers.get("host") || request.nextUrl.host;
+  if (origin) {
+    try {
+      if (new URL(origin).host !== requestHost) {
+        return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
+      }
+    } catch {
+      return NextResponse.json({ error: "Origem da requisição inválida." }, { status: 403 });
+    }
+  }
   try {
     const body = await request.json();
     const username = String(body?.username ?? "").trim();
