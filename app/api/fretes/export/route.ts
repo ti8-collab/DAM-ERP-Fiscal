@@ -1,4 +1,4 @@
-import ExcelJS from "exceljs-community";
+import ExcelJS from "@andreeewill/exceljs";
 import { NextRequest, NextResponse } from "next/server";
 import { isAuthorized } from "@/lib/auth";
 
