@@ -70,7 +70,7 @@ export async function parseFreightSpreadsheet(file: File): Promise<Freight[]> {
     rows.push(record);
   }
 
-  return rows.map((row, index) => {
+  return rows.map((row) => {
     const rawStatus = stringValue(getCell(row, ["status", "situacao"]));
     const status = rawStatus ? statuses.find(item => normalize(item) === normalize(rawStatus)) ?? "Pendente" : "";
     const solicitacao = stringValue(getCell(row, ["solicitacao", "numerosolicitacao", "pedido"]));
