@@ -20,7 +20,7 @@ export async function PATCH(request: NextRequest, context: Context) {
     const accessLevel=String(body?.accessLevel||"") as AccessLevel;
     if(current.access_level==="admin" && accessLevel!=="admin" && countActiveAdmins()<=1)
       return NextResponse.json({error:"Não é possível rebaixar o último administrador ativo."},{status:409});
-    const user=updateUser({id,username:String(body?.username||""),displayName:String(body?.displayName||""),accessLevel,...(body?.password?{password:String(body.password)}:{})});
+    const user=updateUser({id,username:String(body?.username||""),displayName:String(body?.displayName||""),accessLevel,allowPasswordChange:body?.allowPasswordChange!==false,...(body?.password?{password:String(body.password)}:{})});
     return NextResponse.json({user});
   } catch(e) {
     const message=e instanceof Error && e.message.includes("UNIQUE")?"Este nome de usuário já está em uso.":e instanceof Error?e.message:"Não foi possível atualizar a conta.";
