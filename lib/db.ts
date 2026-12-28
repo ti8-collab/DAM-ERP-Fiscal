@@ -26,19 +26,21 @@ db.exec(`
     display_name TEXT NOT NULL, password_hash TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'user' CHECK(role IN ('admin','user')),
     active INTEGER NOT NULL DEFAULT 1,
+    allow_password_change INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 `);
 
 export type AppRole = "admin" | "user";
 export type AccessLevel = "admin" | "manager" | "reader";
-export type AppUser = { id: string; username: string; displayName: string; role: AppRole; accessLevel: AccessLevel; active: boolean };
-type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; access_level?: AccessLevel; active: number };
+export type AppUser = { id: string; username: string; displayName: string; role: AppRole; accessLevel: AccessLevel; active: boolean; allowPasswordChange: boolean };
+type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; access_level?: AccessLevel; active: number; allow_password_change?: number };
 try { db.exec("ALTER TABLE users ADD COLUMN access_level TEXT NOT NULL DEFAULT 'reader' CHECK(access_level IN ('admin','manager','reader'))"); } catch {}
+try { db.exec("ALTER TABLE users ADD COLUMN allow_password_change INTEGER NOT NULL DEFAULT 1"); } catch {}
 db.exec("UPDATE users SET access_level='admin' WHERE role='admin' AND access_level!='admin'");
 
 function publicUser(row: UserRow): AppUser {
-  return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, accessLevel: row.access_level || (row.role === "admin" ? "admin" : "reader"), active: row.active === 1 };
+  return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, accessLevel: row.access_level || (row.role === "admin" ? "admin" : "reader"), active: row.active === 1, allowPasswordChange: row.allow_password_change !== 0 };
 }
 function hashPassword(password: string) {
   const salt = randomBytes(16).toString("hex");
@@ -63,7 +65,7 @@ export function listUsers(): AppUser[] {
   return (db.prepare("SELECT * FROM users ORDER BY created_at ASC, username ASC").all() as UserRow[]).map(publicUser);
 }
 
-export function updateUser(input: { id: string; username: string; displayName: string; accessLevel: AccessLevel; password?: string }) {
+export function updateUser(input: { id: string; username: string; displayName: string; accessLevel: AccessLevel; password?: string; allowPasswordChange?: boolean }) {
   const username = input.username.trim().toLowerCase();
   const displayName = input.displayName.trim();
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
@@ -73,11 +75,11 @@ export function updateUser(input: { id: string; username: string; displayName: s
   if (input.accessLevel === "admin") db.prepare("UPDATE users SET role='admin' WHERE id=?").run(input.id);
   else db.prepare("UPDATE users SET role='user' WHERE id=?").run(input.id);
   if (input.password) {
-    db.prepare("UPDATE users SET username=?, display_name=?, access_level=?, password_hash=? WHERE id=?")
-      .run(username, displayName, input.accessLevel, hashPassword(input.password), input.id);
+    db.prepare("UPDATE users SET username=?, display_name=?, access_level=?, password_hash=?, allow_password_change=? WHERE id=?")
+      .run(username, displayName, input.accessLevel, hashPassword(input.password), input.allowPasswordChange === false ? 0 : 1, input.id);
   } else {
-    db.prepare("UPDATE users SET username=?, display_name=?, access_level=? WHERE id=?")
-      .run(username, displayName, input.accessLevel, input.id);
+    db.prepare("UPDATE users SET username=?, display_name=?, access_level=?, allow_password_change=? WHERE id=?")
+      .run(username, displayName, input.accessLevel, input.allowPasswordChange === false ? 0 : 1, input.id);
   }
   return listUsers().find(user => user.id === input.id);
 }
@@ -89,7 +91,7 @@ export function getUserRecord(id: string) {
 export function countActiveAdmins() {
   return (db.prepare("SELECT COUNT(*) AS count FROM users WHERE active=1 AND access_level='admin'").get() as {count:number}).count;
 }
-export function createUser(input: { username: string; displayName: string; password: string; accessLevel?: AccessLevel }): AppUser {
+export function createUser(input: { username: string; displayName: string; password: string; accessLevel?: AccessLevel; allowPasswordChange?: boolean }): AppUser {
   const username = input.username.trim().toLowerCase();
   const displayName = input.displayName.trim();
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
@@ -98,8 +100,8 @@ export function createUser(input: { username: string; displayName: string; passw
   const id = randomBytes(16).toString("hex");
   const accessLevel = input.accessLevel || "reader";
   if (!["manager", "reader"].includes(accessLevel)) throw new Error("Nível de acesso inválido para novo usuário.");
-  db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level) VALUES (?, ?, ?, ?, 'user', ?)")
-    .run(id, username, displayName, hashPassword(input.password), accessLevel);
+  db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level, allow_password_change) VALUES (?, ?, ?, ?, 'user', ?, ?)")
+    .run(id, username, displayName, hashPassword(input.password), accessLevel, input.allowPasswordChange === false ? 0 : 1);
   return getUserById(id)!;
 }
 function bootstrapFirstAdmin() {
@@ -153,4 +155,13 @@ export function updateFreightStatus(solicitacao: string, status: FreightStatus):
   if (!allowedStatuses.includes(status)) throw new Error("Status inválido.");
   db.prepare("UPDATE freights SET status = ?, dataAtualizacao = ?, updatedAt = CURRENT_TIMESTAMP WHERE solicitacao = ?").run(status, new Date().toISOString().slice(0, 10), solicitacao);
   return db.prepare("SELECT solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes FROM freights WHERE solicitacao = ?").get(solicitacao) as Freight | undefined;
+}
+
+export function changeOwnPassword(id: string, currentPassword: string, newPassword: string) {
+  const row = db.prepare("SELECT password_hash, allow_password_change FROM users WHERE id=? AND active=1").get(id) as {password_hash:string;allow_password_change:number}|undefined;
+  if (!row) throw new Error("Conta não encontrada.");
+  if (!row.allow_password_change) throw new Error("A alteração de senha não está liberada para esta conta. Solicite ao administrador.");
+  if (!verifyUserPassword(currentPassword,row.password_hash)) throw new Error("A senha atual está incorreta.");
+  if (newPassword.length < 10 || newPassword.length > 128) throw new Error("A nova senha deve ter entre 10 e 128 caracteres.");
+  db.prepare("UPDATE users SET password_hash=? WHERE id=?").run(hashPassword(newPassword),id);
 }
