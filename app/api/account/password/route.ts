@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { changeOwnPassword } from "@/lib/db";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, hasValidOrigin } from "@/lib/auth";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(request:NextRequest){
@@ -9,8 +9,7 @@ export async function GET(request:NextRequest){
  return NextResponse.json({allowed:user.allowPasswordChange,accessLevel:user.accessLevel,displayName:user.displayName,username:user.username});
 }
 export async function PATCH(request:NextRequest){
- const origin=request.headers.get("origin");
- if(origin&&origin!==request.nextUrl.origin)return NextResponse.json({error:"Origem não autorizada."},{status:403});
+ if(!hasValidOrigin(request))return NextResponse.json({error:"Origem não autorizada."},{status:403});
  const user=getSessionUser(request);
  if(!user)return NextResponse.json({error:"Sessão expirada."},{status:401});
  try{
