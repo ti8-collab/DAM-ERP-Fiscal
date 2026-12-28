@@ -2,6 +2,7 @@ import "server-only";
 import Database from "better-sqlite3";
 import path from "node:path";
 import fs from "node:fs";
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 
 const configuredPath = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "fretes.sqlite");
 fs.mkdirSync(path.dirname(configuredPath), { recursive: true });
@@ -14,50 +15,88 @@ db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 db.exec(`
   CREATE TABLE IF NOT EXISTS freights (
-    solicitacao TEXT PRIMARY KEY,
-    transportadora TEXT NOT NULL DEFAULT '',
-    origem TEXT NOT NULL DEFAULT '',
-    destino TEXT NOT NULL DEFAULT '',
-    valor REAL NOT NULL DEFAULT 0,
-    dataSolicitacao TEXT NOT NULL DEFAULT '',
-    responsavel TEXT NOT NULL DEFAULT '',
-    status TEXT NOT NULL DEFAULT 'Pendente',
-    dataAtualizacao TEXT NOT NULL DEFAULT '',
-    observacoes TEXT NOT NULL DEFAULT '',
-    createdAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    solicitacao TEXT PRIMARY KEY, transportadora TEXT NOT NULL DEFAULT '', origem TEXT NOT NULL DEFAULT '',
+    destino TEXT NOT NULL DEFAULT '', valor REAL NOT NULL DEFAULT 0, dataSolicitacao TEXT NOT NULL DEFAULT '',
+    responsavel TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'Pendente',
+    dataAtualizacao TEXT NOT NULL DEFAULT '', observacoes TEXT NOT NULL DEFAULT '',
+    createdAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY, username TEXT NOT NULL COLLATE NOCASE UNIQUE,
+    display_name TEXT NOT NULL, password_hash TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'user' CHECK(role IN ('admin','user')),
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 `);
 
-export type FreightStatus = "Pendente" | "Em análise" | "Aprovado" | "Reprovado";
-export type Freight = {
-  solicitacao: string;
-  transportadora: string;
-  origem: string;
-  destino: string;
-  valor: number;
-  dataSolicitacao: string;
-  responsavel: string;
-  status: FreightStatus;
-  dataAtualizacao: string;
-  observacoes: string;
-};
+export type AppRole = "admin" | "user";
+export type AppUser = { id: string; username: string; displayName: string; role: AppRole; active: boolean };
+type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; active: number };
 
+function publicUser(row: UserRow): AppUser {
+  return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, active: row.active === 1 };
+}
+function hashPassword(password: string) {
+  const salt = randomBytes(16).toString("hex");
+  return salt + ":" + scryptSync(password, salt, 64).toString("hex");
+}
+export function verifyUserPassword(password: string, encoded: string) {
+  const [salt, hash] = encoded.split(":");
+  if (!salt || !hash) return false;
+  const expected = Buffer.from(hash, "hex");
+  const actual = scryptSync(password, salt, 64);
+  return expected.length === actual.length && timingSafeEqual(expected, actual);
+}
+export function findUserByUsername(username: string) {
+  const row = db.prepare("SELECT * FROM users WHERE username = ? COLLATE NOCASE AND active = 1").get(username.trim()) as UserRow | undefined;
+  return row ? { ...publicUser(row), passwordHash: row.password_hash } : undefined;
+}
+export function getUserById(id: string): AppUser | undefined {
+  const row = db.prepare("SELECT * FROM users WHERE id = ? AND active = 1").get(id) as UserRow | undefined;
+  return row ? publicUser(row) : undefined;
+}
+export function listUsers(): AppUser[] {
+  return (db.prepare("SELECT * FROM users ORDER BY created_at ASC, username ASC").all() as UserRow[]).map(publicUser);
+}
+export function createUser(input: { username: string; displayName: string; password: string }): AppUser {
+  const username = input.username.trim().toLowerCase();
+  const displayName = input.displayName.trim();
+  if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
+  if (displayName.length < 3 || displayName.length > 80) throw new Error("Informe o nome completo (até 80 caracteres).");
+  if (input.password.length < 10 || input.password.length > 128) throw new Error("A senha deve ter entre 10 e 128 caracteres.");
+  const id = randomBytes(16).toString("hex");
+  db.prepare("INSERT INTO users (id, username, display_name, password_hash, role) VALUES (?, ?, ?, ?, 'user')")
+    .run(id, username, displayName, hashPassword(input.password));
+  return getUserById(id)!;
+}
+function bootstrapFirstAdmin() {
+  const count = (db.prepare("SELECT COUNT(*) AS count FROM users").get() as { count: number }).count;
+  const username = process.env.INITIAL_ADMIN_USERNAME;
+  const displayName = process.env.INITIAL_ADMIN_NAME;
+  const password = process.env.INITIAL_ADMIN_PASSWORD;
+  if (count === 0 && username && displayName && password) {
+    db.prepare("INSERT INTO users (id, username, display_name, password_hash, role) VALUES (?, ?, ?, ?, 'admin')")
+      .run(randomBytes(16).toString("hex"), username.trim().toLowerCase(), displayName.trim(), hashPassword(password));
+    console.info("Conta inicial de administrador criada.");
+  }
+}
+bootstrapFirstAdmin();
+
+export type FreightStatus = "Pendente" | "Em análise" | "Aprovado" | "Reprovado";
+export type Freight = { solicitacao: string; transportadora: string; origem: string; destino: string; valor: number; dataSolicitacao: string; responsavel: string; status: FreightStatus; dataAtualizacao: string; observacoes: string };
 const allowedStatuses: FreightStatus[] = ["Pendente", "Em análise", "Aprovado", "Reprovado"];
 const upsert = db.prepare(`
   INSERT INTO freights (solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes, updatedAt)
   VALUES (@solicitacao, @transportadora, @origem, @destino, @valor, @dataSolicitacao, @responsavel, @status, @dataAtualizacao, @observacoes, CURRENT_TIMESTAMP)
-  ON CONFLICT(solicitacao) DO UPDATE SET
-    transportadora=excluded.transportadora, origem=excluded.origem, destino=excluded.destino,
-    valor=excluded.valor, dataSolicitacao=excluded.dataSolicitacao, responsavel=excluded.responsavel,
-    status=excluded.status, dataAtualizacao=excluded.dataAtualizacao, observacoes=excluded.observacoes,
-    updatedAt=CURRENT_TIMESTAMP
+  ON CONFLICT(solicitacao) DO UPDATE SET transportadora=excluded.transportadora, origem=excluded.origem,
+  destino=excluded.destino, valor=excluded.valor, dataSolicitacao=excluded.dataSolicitacao,
+  responsavel=excluded.responsavel, status=excluded.status, dataAtualizacao=excluded.dataAtualizacao,
+  observacoes=excluded.observacoes, updatedAt=CURRENT_TIMESTAMP
 `);
-
 export function listFreights(): Freight[] {
-  return db.prepare(`SELECT solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes FROM freights ORDER BY dataSolicitacao DESC, solicitacao ASC`).all() as Freight[];
+  return db.prepare("SELECT solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes FROM freights ORDER BY dataSolicitacao DESC, solicitacao ASC").all() as Freight[];
 }
-
 export function upsertFreights(input: unknown): { imported: number; records: Freight[] } {
   if (!Array.isArray(input)) throw new Error("O corpo deve conter uma lista de fretes.");
   if (input.length > 10000) throw new Error("O limite por importação é de 10.000 registros.");
@@ -73,22 +112,13 @@ export function upsertFreights(input: unknown): { imported: number; records: Fre
     const valor = Number(row.valor ?? 0);
     if (!Number.isFinite(valor) || valor < 0) throw new Error(`Registro ${index + 1}: valor inválido.`);
     const str = (key: string, max = 500) => String(row[key] ?? "").trim().slice(0, max);
-    return {
-      solicitacao, transportadora: str("transportadora"), origem: str("origem"), destino: str("destino"),
-      valor, dataSolicitacao: str("dataSolicitacao", 30), responsavel: str("responsavel"),
-      status, dataAtualizacao: str("dataAtualizacao", 30), observacoes: str("observacoes", 2000),
-    };
+    return { solicitacao, transportadora: str("transportadora"), origem: str("origem"), destino: str("destino"), valor, dataSolicitacao: str("dataSolicitacao", 30), responsavel: str("responsavel"), status, dataAtualizacao: str("dataAtualizacao", 30), observacoes: str("observacoes", 2000) };
   });
-  const saveAll = db.transaction((rows: Freight[]) => rows.forEach(row => upsert.run(row)));
-  saveAll(normalized);
+  db.transaction((rows: Freight[]) => rows.forEach(row => upsert.run(row)))(normalized);
   return { imported: normalized.length, records: listFreights() };
 }
-
-
 export function updateFreightStatus(solicitacao: string, status: FreightStatus): Freight | undefined {
   if (!allowedStatuses.includes(status)) throw new Error("Status inválido.");
-  db.prepare("UPDATE freights SET status = ?, dataAtualizacao = ?, updatedAt = CURRENT_TIMESTAMP WHERE solicitacao = ?")
-    .run(status, new Date().toISOString().slice(0, 10), solicitacao);
-  return db.prepare("SELECT solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes FROM freights WHERE solicitacao = ?")
-    .get(solicitacao) as Freight | undefined;
+  db.prepare("UPDATE freights SET status = ?, dataAtualizacao = ?, updatedAt = CURRENT_TIMESTAMP WHERE solicitacao = ?").run(status, new Date().toISOString().slice(0, 10), solicitacao);
+  return db.prepare("SELECT solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes FROM freights WHERE solicitacao = ?").get(solicitacao) as Freight | undefined;
 }
