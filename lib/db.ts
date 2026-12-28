@@ -35,7 +35,7 @@ export type AccessLevel = "admin" | "manager" | "reader";
 export type AppUser = { id: string; username: string; displayName: string; role: AppRole; accessLevel: AccessLevel; active: boolean };
 type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; access_level?: AccessLevel; active: number };
 try { db.exec("ALTER TABLE users ADD COLUMN access_level TEXT NOT NULL DEFAULT 'reader' CHECK(access_level IN ('admin','manager','reader'))"); } catch {}
-db.exec("UPDATE users SET access_level = CASE WHEN role = 'admin' THEN 'admin' ELSE 'reader' END WHERE access_level IS NULL OR access_level = ''");
+db.exec("UPDATE users SET access_level='admin' WHERE role='admin' AND access_level!='admin'");
 
 function publicUser(row: UserRow): AppUser {
   return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, accessLevel: row.access_level || (row.role === "admin" ? "admin" : "reader"), active: row.active === 1 };
@@ -82,6 +82,10 @@ export function updateUser(input: { id: string; username: string; displayName: s
   return listUsers().find(user => user.id === input.id);
 }
 export function deactivateUser(id: string) { db.prepare("UPDATE users SET active=0 WHERE id=?").run(id); }
+export function getUserRecord(id: string) {
+  const row = db.prepare("SELECT id, role, access_level FROM users WHERE id=? AND active=1").get(id) as {id:string;role:AppRole;access_level:AccessLevel}|undefined;
+  return row;
+}
 export function countActiveAdmins() {
   return (db.prepare("SELECT COUNT(*) AS count FROM users WHERE active=1 AND access_level='admin'").get() as {count:number}).count;
 }
