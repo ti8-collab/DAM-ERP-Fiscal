@@ -1,38 +1,44 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
+import { getUserById, type AppUser } from "@/lib/db";
 
 const COOKIE_NAME = "dam_erp_session";
 const SESSION_SECONDS = 60 * 60 * 8;
-
-function signature(expiresAt: string) {
-  const secret = process.env.APP_PASSWORD || "development-only-secret";
-  return createHmac("sha256", secret).update(`dam-erp-session:${expiresAt}`).digest("hex");
+function sessionSecret() {
+  const secret = process.env.APP_SESSION_SECRET;
+  if (!secret) throw new Error("APP_SESSION_SECRET não configurado.");
+  return secret;
 }
-
-export function createSessionToken() {
-  const expiresAt = String(Math.floor(Date.now() / 1000) + SESSION_SECONDS);
-  return `${expiresAt}.${signature(expiresAt)}`;
+function signature(payload: string) {
+  return createHmac("sha256", sessionSecret()).update(payload).digest("hex");
 }
-
-export function hasValidSession(request: NextRequest): boolean {
+export function createSessionToken(user: AppUser) {
+  const expiresAt = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
+  const payload = Buffer.from(JSON.stringify({ id: user.id, exp: expiresAt })).toString("base64url");
+  return payload + "." + signature(payload);
+}
+export function getSessionUser(request: NextRequest): AppUser | null {
   const token = request.cookies.get(COOKIE_NAME)?.value;
-  if (!token) return false;
-  const [expiresAt, supplied] = token.split(".");
-  if (!expiresAt || !supplied || !/^\d+$/.test(expiresAt)) return false;
-  if (Number(expiresAt) <= Math.floor(Date.now() / 1000)) return false;
-  const expected = signature(expiresAt);
-  const left = Buffer.from(supplied, "hex");
-  const right = Buffer.from(expected, "hex");
-  return left.length === right.length && timingSafeEqual(left, right);
+  if (!token) return null;
+  const [payload, supplied] = token.split(".");
+  if (!payload || !supplied) return null;
+  try {
+    const expected = Buffer.from(signature(payload), "hex");
+    const actual = Buffer.from(supplied, "hex");
+    if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return null;
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { id?: string; exp?: number };
+    if (!data.id || !data.exp || data.exp <= Math.floor(Date.now() / 1000)) return null;
+    return getUserById(data.id) ?? null;
+  } catch { return null; }
 }
-
-export function isAuthorized(request: NextRequest): boolean {
+export function isAuthorized(request: NextRequest) {
   const forwardedProtocol = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
   const protocol = forwardedProtocol || request.nextUrl.protocol.replace(":", "");
   if (process.env.NODE_ENV === "production" && protocol !== "https") return false;
-  if (!process.env.APP_USER || !process.env.APP_PASSWORD) return process.env.NODE_ENV !== "production";
-  return hasValidSession(request);
+  return getSessionUser(request) !== null;
 }
-
+export function isAdmin(request: NextRequest) {
+  return getSessionUser(request)?.role === "admin";
+}
 export const sessionCookieName = COOKIE_NAME;
 export const sessionDurationSeconds = SESSION_SECONDS;
