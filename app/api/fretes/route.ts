@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listFreights, upsertFreights, updateFreightStatus, type FreightStatus } from "@/lib/db";
 import { isAuthorized } from "@/lib/auth";
+import { parseFreightSpreadsheet } from "@/lib/spreadsheet";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,8 +24,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
   }
   try {
-    const body = await request.json();
-    const result = upsertFreights(body?.value);
+    const form = await request.formData();
+    const file = form.get("file");
+    if (!file || typeof file === "string") {
+      return NextResponse.json({ error: "Selecione uma planilha para importar." }, { status: 400 });
+    }
+    const imported = await parseFreightSpreadsheet(file);
+    if (!imported.length) {
+      return NextResponse.json({ error: "Nenhuma linha válida foi encontrada. Confira a coluna Solicitação e os dados da planilha." }, { status: 400 });
+    }
+    const result = upsertFreights(imported);
     return NextResponse.json({ ...result, Count: result.records.length });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Não foi possível importar os fretes.";
