@@ -1,12 +1,10 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
-import { ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck, UserRound } from "lucide-react";
+import { FormEvent, useState } from "react";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -22,9 +20,9 @@ export default function LoginPage() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível entrar.");
-      const params = new URLSearchParams(window.location.search);
-      const next = params.get("next");
-      window.location.assign(next && next.startsWith("/") && !next.startsWith("//") ? next : "/fretes");
+      const requested = new URLSearchParams(window.location.search).get("next");
+      const next = requested && requested.startsWith("/") && !requested.startsWith("//") ? requested : "/fretes";
+      window.location.assign(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Falha ao autenticar.");
       setLoading(false);
@@ -32,32 +30,18 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="login-shell">
-      <div className="login-glow glow-one" />
-      <div className="login-glow glow-two" />
-      <section className="login-card">
-        <div className="login-brand">
-          <div className="webler-mark" aria-label="Webler"><span>W</span></div>
-          <div className="brand-divider" />
-          <div className="login-brand-copy"><strong>DΛM <span>ERP FISCAL</span></strong><small>GESTÃO E CONTROLE LOGÍSTICO</small></div>
-        </div>
-        <div className="login-content">
-          <div className="login-security"><ShieldCheck size={15} /> ACESSO CORPORATIVO SEGURO</div>
-          <h1>Bem-vindo de volta.</h1>
-          <p>Entre com suas credenciais para acessar o ambiente de gestão.</p>
-          <form onSubmit={handleSubmit}>
-            <label htmlFor="username">Usuário</label>
-            <div className="login-input"><UserRound size={17}/><input id="username" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} placeholder="Digite seu usuário" required /></div>
-            <label htmlFor="password">Senha</label>
-            <div className="login-input"><LockKeyhole size={17}/><input id="password" type={showPassword?"text":"password"} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Digite sua senha" required /><button type="button" className="password-toggle" aria-label={showPassword?"Ocultar senha":"Mostrar senha"} onClick={()=>setShowPassword(!showPassword)}>{showPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>
-            {error && <div className="login-error" role="alert">{error}</div>}
-            <button className="login-submit" type="submit" disabled={loading}>{loading?"Validando acesso...":"Acessar sistema"} <ArrowRight size={17}/></button>
-          </form>
-          <div className="login-note"><LockKeyhole size={13}/> Sua sessão é protegida e expira automaticamente após 8 horas.</div>
-        </div>
-        <footer className="login-footer"><span>© 2026 DΛM ERP Fiscal · Grupo Webler</span><strong>Douglas Antunes M. Filho <i>· TI</i></strong></footer>
-      </section>
-      <div className="login-bottom-line"><span>TECNOLOGIA • CONTROLE • EFICIÊNCIA</span><span>AMBIENTE DE ACESSO RESTRITO</span></div>
+    <main className="simple-login">
+      <form className="simple-login-card" onSubmit={handleSubmit}>
+        <div className="simple-login-brand"><span className="simple-webler-w">W</span><strong>DΛM ERP Fiscal</strong></div>
+        <h1>Entrar</h1>
+        <label htmlFor="username">Usuário</label>
+        <input id="username" autoComplete="username" value={username} onChange={event => setUsername(event.target.value)} placeholder="Usuário" required />
+        <label htmlFor="password">Senha</label>
+        <input id="password" type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Senha" required />
+        {error && <p className="simple-login-error" role="alert">{error}</p>}
+        <button type="submit" disabled={loading}>{loading ? "Verificando..." : "Acessar"}</button>
+        <footer>Douglas Antunes M. Filho · TI</footer>
+      </form>
     </main>
   );
 }
