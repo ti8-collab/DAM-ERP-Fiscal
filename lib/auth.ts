@@ -46,23 +46,13 @@ export function isAdmin(request: NextRequest) {
 export function hasValidOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");
   if (!origin) return true;
+
   try {
     const parsedOrigin = new URL(origin);
     if (parsedOrigin.protocol !== "https:" && parsedOrigin.protocol !== "http:") return false;
-    const configured = (process.env.APP_BASE_URL || "")
-      .split(",")
-      .map((value) => value.trim())
-      .filter(Boolean);
-    if (configured.length) {
-      return configured.some((value) => {
-        try {
-          const allowed = new URL(value);
-          return allowed.origin === parsedOrigin.origin;
-        } catch {
-          return false;
-        }
-      });
-    }
+
+    // Em produção atrás do Railway, compare com o host público encaminhado
+    // pelo proxy. APP_BASE_URL pode ficar desatualizado após troca de domínio.
     const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0].trim();
     const requestHost = (forwardedHost || request.headers.get("host") || request.nextUrl.host).toLowerCase();
     return parsedOrigin.host.toLowerCase() === requestHost;
