@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
   if (!hasValidOrigin(request)) return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
   try {
     const body = await request.json();
-    const user = createUser({ username: String(body?.username ?? ""), displayName: String(body?.displayName ?? ""), password: String(body?.password ?? ""), accessLevel: String(body?.accessLevel ?? "reader") as "manager" | "reader", allowPasswordChange: body?.allowPasswordChange !== false });
+    const user = createUser({ username: String(body?.username ?? ""), displayName: String(body?.displayName ?? ""), password: String(body?.password ?? ""), accessLevel: String(body?.accessLevel ?? "reader") as "admin" | "manager" | "reader", allowPasswordChange: body?.allowPasswordChange !== false });
     return NextResponse.json({ user }, { status: 201 });
   } catch (error) {
     const message = error instanceof Error && error.message.includes("UNIQUE") ? "Este nome de usuário já está em uso." : error instanceof Error ? error.message : "Não foi possível cadastrar o usuário.";
