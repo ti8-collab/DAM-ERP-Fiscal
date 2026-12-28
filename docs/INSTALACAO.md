@@ -18,7 +18,7 @@ Node.js compatível com a versão de Next.js do projeto e armazenamento local pe
 1. Copie `.env.example` para `.env`.
 2. Defina `APP_USER` e uma senha forte em `APP_PASSWORD`.
 3. Defina `DATABASE_PATH` para um diretório persistente e com permissão de escrita pelo usuário do serviço.
-4. Instale dependências com `npm install`. O processamento das planilhas é feito no servidor com `exceljs-community`; o navegador não interpreta arquivos enviados.
+4. Instale dependências com `npm install`. O processamento das planilhas é feito no servidor com `@andreeewill/exceljs`; o navegador não interpreta arquivos enviados.
 5. Execute `npm run build` e, se aprovado, `npm start`.
 6. Publique sempre atrás de HTTPS, inclusive na rede corporativa. Se houver proxy reverso, configure `X-Forwarded-Proto: https`. Não use autenticação Basic em produção por HTTP.
 
