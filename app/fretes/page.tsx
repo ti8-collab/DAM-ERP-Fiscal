@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Activity, ArrowDownToLine, Bell, CheckCircle2, ChevronDown, Clock3, FileSpreadsheet, Filter, LayoutDashboard, Menu, PackageCheck, Plus, Search, ShieldCheck, Truck, Upload, Wallet, XCircle } from "lucide-react";
+import { Activity, ArrowDownToLine, Bell, CheckCircle2, ChevronDown, Clock3, FileSpreadsheet, Filter, LayoutDashboard, Menu, PackageCheck, Plus, Search, ShieldCheck, Truck, Upload, Users, Wallet, XCircle } from "lucide-react";
 
 type Status = "Pendente" | "Em análise" | "Aprovado" | "Reprovado";
 type Freight = { solicitacao:string; transportadora:string; origem:string; destino:string; valor:number; dataSolicitacao:string; responsavel:string; status:Status; dataAtualizacao:string; observacoes:string };
