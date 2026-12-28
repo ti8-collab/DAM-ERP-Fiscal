@@ -1,13 +1,12 @@
 import ExcelJS from "@andreeewill/exceljs";
 import { NextRequest, NextResponse } from "next/server";
-import { isAuthorized } from "@/lib/auth";
+import { hasValidOrigin, isAuthorized } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
-  const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin) {
+  if (!hasValidOrigin(request)) {
     return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
   }
 
