@@ -31,11 +31,14 @@ db.exec(`
 `);
 
 export type AppRole = "admin" | "user";
-export type AppUser = { id: string; username: string; displayName: string; role: AppRole; active: boolean };
-type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; active: number };
+export type AccessLevel = "admin" | "manager" | "reader";
+export type AppUser = { id: string; username: string; displayName: string; role: AppRole; accessLevel: AccessLevel; active: boolean };
+type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; access_level?: AccessLevel; active: number };
+try { db.exec("ALTER TABLE users ADD COLUMN access_level TEXT NOT NULL DEFAULT 'reader' CHECK(access_level IN ('admin','manager','reader'))"); } catch {}
+db.exec("UPDATE users SET access_level = CASE WHEN role = 'admin' THEN 'admin' ELSE 'reader' END WHERE access_level IS NULL OR access_level = ''");
 
 function publicUser(row: UserRow): AppUser {
-  return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, active: row.active === 1 };
+  return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, accessLevel: row.access_level || (row.role === "admin" ? "admin" : "reader"), active: row.active === 1 };
 }
 function hashPassword(password: string) {
   const salt = randomBytes(16).toString("hex");
@@ -59,15 +62,40 @@ export function getUserById(id: string): AppUser | undefined {
 export function listUsers(): AppUser[] {
   return (db.prepare("SELECT * FROM users ORDER BY created_at ASC, username ASC").all() as UserRow[]).map(publicUser);
 }
-export function createUser(input: { username: string; displayName: string; password: string }): AppUser {
+
+export function updateUser(input: { id: string; username: string; displayName: string; accessLevel: AccessLevel; password?: string }) {
+  const username = input.username.trim().toLowerCase();
+  const displayName = input.displayName.trim();
+  if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
+  if (displayName.length < 3 || displayName.length > 80) throw new Error("Informe o nome completo (até 80 caracteres).");
+  if (!["admin", "manager", "reader"].includes(input.accessLevel)) throw new Error("Nível de acesso inválido.");
+  if (input.password !== undefined && (input.password.length < 10 || input.password.length > 128)) throw new Error("A nova senha deve ter entre 10 e 128 caracteres.");
+  if (input.accessLevel === "admin") db.prepare("UPDATE users SET role='admin' WHERE id=?").run(input.id);
+  else db.prepare("UPDATE users SET role='user' WHERE id=?").run(input.id);
+  if (input.password) {
+    db.prepare("UPDATE users SET username=?, display_name=?, access_level=?, password_hash=? WHERE id=?")
+      .run(username, displayName, input.accessLevel, hashPassword(input.password), input.id);
+  } else {
+    db.prepare("UPDATE users SET username=?, display_name=?, access_level=? WHERE id=?")
+      .run(username, displayName, input.accessLevel, input.id);
+  }
+  return listUsers().find(user => user.id === input.id);
+}
+export function deactivateUser(id: string) { db.prepare("UPDATE users SET active=0 WHERE id=?").run(id); }
+export function countActiveAdmins() {
+  return (db.prepare("SELECT COUNT(*) AS count FROM users WHERE active=1 AND access_level='admin'").get() as {count:number}).count;
+}
+export function createUser(input: { username: string; displayName: string; password: string; accessLevel?: AccessLevel }): AppUser {
   const username = input.username.trim().toLowerCase();
   const displayName = input.displayName.trim();
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
   if (displayName.length < 3 || displayName.length > 80) throw new Error("Informe o nome completo (até 80 caracteres).");
   if (input.password.length < 10 || input.password.length > 128) throw new Error("A senha deve ter entre 10 e 128 caracteres.");
   const id = randomBytes(16).toString("hex");
-  db.prepare("INSERT INTO users (id, username, display_name, password_hash, role) VALUES (?, ?, ?, ?, 'user')")
-    .run(id, username, displayName, hashPassword(input.password));
+  const accessLevel = input.accessLevel || "reader";
+  if (!["manager", "reader"].includes(accessLevel)) throw new Error("Nível de acesso inválido para novo usuário.");
+  db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level) VALUES (?, ?, ?, ?, 'user', ?)")
+    .run(id, username, displayName, hashPassword(input.password), accessLevel);
   return getUserById(id)!;
 }
 function bootstrapFirstAdmin() {
