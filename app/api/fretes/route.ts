@@ -15,6 +15,10 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== request.nextUrl.origin) {
+    return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
+  }
   try {
     const body = await request.json();
     const result = upsertFreights(body?.value);
