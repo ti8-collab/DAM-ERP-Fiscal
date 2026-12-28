@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listFreights, upsertFreights } from "@/lib/db";
+import { isAuthorized } from "@/lib/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   try {
     const records = listFreights();
     return NextResponse.json({ value: records, Count: records.length });
@@ -15,6 +17,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   const origin = request.headers.get("origin");
   if (origin && origin !== request.nextUrl.origin) {
     return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
