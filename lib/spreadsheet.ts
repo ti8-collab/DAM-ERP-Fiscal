@@ -55,6 +55,7 @@ export async function parseFreightSpreadsheet(file: File): Promise<Freight[]> {
   }
 
   if (!worksheet || worksheet.rowCount < 2) throw new Error("A planilha está vazia ou não possui linhas de dados.");
+  if (worksheet.rowCount > 10001) throw new Error("A planilha ultrapassa o limite de 10.000 registros.");
   const headerRow = worksheet.getRow(1);
   const headers = headerRow.values as unknown[];
   const rows: Record<string, unknown>[] = [];
