@@ -40,6 +40,21 @@ export function isAuthorized(request: NextRequest) {
 export function isAdmin(request: NextRequest) {
   return getSessionUser(request)?.role === "admin";
 }
+
+// Reverse proxies (como o Railway) podem expor um host/protocolo público
+// diferente do host interno usado pelo NextRequest.nextUrl.
+export function hasValidOrigin(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  try {
+    const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0].trim();
+    const requestHost = (forwardedHost || request.headers.get("host") || request.nextUrl.host).toLowerCase();
+    const parsedOrigin = new URL(origin);
+    return (parsedOrigin.protocol === "https:" || parsedOrigin.protocol === "http:") && parsedOrigin.host.toLowerCase() === requestHost;
+  } catch {
+    return false;
+  }
+}
 export const sessionCookieName = COOKIE_NAME;
 export const sessionDurationSeconds = SESSION_SECONDS;
 
