@@ -42,3 +42,8 @@ export function isAdmin(request: NextRequest) {
 }
 export const sessionCookieName = COOKIE_NAME;
 export const sessionDurationSeconds = SESSION_SECONDS;
+
+export function canManageFreights(request: NextRequest) {
+  const user = getSessionUser(request);
+  return user?.accessLevel === "admin" || user?.accessLevel === "manager";
+}
