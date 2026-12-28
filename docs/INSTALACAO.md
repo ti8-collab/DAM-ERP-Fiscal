@@ -20,7 +20,7 @@ Node.js compatível com a versão de Next.js do projeto e armazenamento local pe
 3. Defina `DATABASE_PATH` para um diretório persistente e com permissão de escrita pelo usuário do serviço.
 4. Instale dependências com `npm install`. O processamento das planilhas é feito no servidor com `exceljs-community`; o navegador não interpreta arquivos enviados.
 5. Execute `npm run build` e, se aprovado, `npm start`.
-6. Restrinja o acesso à rede corporativa e publique somente atrás de HTTPS quando houver acesso fora da rede local.
+6. Publique sempre atrás de HTTPS, inclusive na rede corporativa. Se houver proxy reverso, configure `X-Forwarded-Proto: https`. Não use autenticação Basic em produção por HTTP.
 
 Exemplo de execução na rede local:
 ```bash
@@ -29,7 +29,7 @@ npm run start -- --hostname 0.0.0.0
 
 ## Limitações e segurança
 
-- A autenticação desta etapa é uma credencial compartilhada; não há usuários individuais, perfis ou trilha de auditoria por funcionário. Não reutilize senhas corporativas.
+- A autenticação desta etapa é uma credencial compartilhada e o acesso de produção exige HTTPS; não há usuários individuais, perfis ou trilha de auditoria por funcionário. Não reutilize senhas corporativas.
 - O SQLite é apropriado para um único servidor e volume moderado. Para alta disponibilidade, múltiplos servidores ou concorrência elevada, migrar para PostgreSQL gerenciado.
 - O arquivo de banco precisa estar em armazenamento persistente. Hospedagens serverless/efêmeras não são adequadas para gravar este SQLite local.
 - A integração com UnySistem não está implementada. É necessária documentação e autorização formal para API ou banco.
