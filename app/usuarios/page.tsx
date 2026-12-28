@@ -8,7 +8,8 @@ type User = {id:string;username:string;displayName:string;role:"admin"|"user";ac
 const levelName:Record<Level,string>={admin:"Administrador",manager:"Gestor",reader:"Consulta"};
 export default function UsersPage(){
  const [users,setUsers]=useState<User[]>([]),[name,setName]=useState(""),[username,setUsername]=useState(""),[password,setPassword]=useState(""),[level,setLevel]=useState<"manager"|"reader">("reader");
- const [allowPasswordChange,setAllowPasswordChange]=useState(true);\n const [editing,setEditing]=useState<User|null>(null),[editName,setEditName]=useState(""),[editUsername,setEditUsername]=useState(""),[editPassword,setEditPassword]=useState(""),[editLevel,setEditLevel]=useState<Level>("reader"),[editAllowPasswordChange,setEditAllowPasswordChange]=useState(true);
+ const [allowPasswordChange,setAllowPasswordChange]=useState(true);
+ const [editing,setEditing]=useState<User|null>(null),[editName,setEditName]=useState(""),[editUsername,setEditUsername]=useState(""),[editPassword,setEditPassword]=useState(""),[editLevel,setEditLevel]=useState<Level>("reader"),[editAllowPasswordChange,setEditAllowPasswordChange]=useState(true);
  const [message,setMessage]=useState(""),[error,setError]=useState(""),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false);
  async function load(){try{const r=await fetch("/api/users",{cache:"no-store"}),d=await r.json();if(!r.ok)throw new Error(d.error||"Acesso não autorizado.");setUsers(d.users||[]);}catch(e){setError(e instanceof Error?e.message:"Falha ao carregar usuários.");}finally{setLoading(false);}}
  useEffect(()=>{void load();},[]);
