@@ -32,7 +32,9 @@ export default function LoginPage() {
   return (
     <main className="simple-login">
       <form className="simple-login-card" onSubmit={handleSubmit}>
-        <div className="simple-login-brand"><span className="simple-webler-w">W</span><strong>DΛM ERP Fiscal</strong></div>
+        <img className="webler-login-logo" src="/logo-webler.svg" alt="Webler" />
+        <div className="simple-login-brand"><strong>DΛM ERP Fiscal</strong></div>
+        <p className="simple-login-description">Plataforma de gestão empresarial para centralizar informações, acompanhar operações e otimizar processos administrativos e fiscais.</p>
         <h1>Entrar</h1>
         <label htmlFor="username">Usuário</label>
         <input id="username" autoComplete="username" value={username} onChange={event => setUsername(event.target.value)} placeholder="Usuário" required />
@@ -40,7 +42,7 @@ export default function LoginPage() {
         <input id="password" type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Senha" required />
         {error && <p className="simple-login-error" role="alert">{error}</p>}
         <button type="submit" disabled={loading}>{loading ? "Verificando..." : "Acessar"}</button>
-        <footer>Douglas Antunes M. Filho · TI</footer>
+        <footer><strong>Desenvolvido por Douglas Antunes M. Filho</strong><span>Tecnologia da Informação</span></footer>
       </form>
     </main>
   );
