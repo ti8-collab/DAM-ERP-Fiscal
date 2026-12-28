@@ -25,7 +25,7 @@ export async function PATCH(request: NextRequest, context: Context) {
 }
 export async function DELETE(request: NextRequest, context: Context) {
   if (!isAdmin(request)) return NextResponse.json({error:"Apenas administradores podem excluir contas."},{status:403});
-  if (!validOrigin(request)) return NextResponse.json({error:"Origem não autorizada."},{status:403});
+  if (!hasValidOrigin(request)) return NextResponse.json({error:"Origem não autorizada."},{status:403});
   try {
     const {id}=await context.params;
     const current=getUserRecord(id);
