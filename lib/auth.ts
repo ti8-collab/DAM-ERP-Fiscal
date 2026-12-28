@@ -1,6 +1,9 @@
 import type { NextRequest } from "next/server";
 
 export function isAuthorized(request: NextRequest): boolean {
+  const forwardedProtocol = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
+  const protocol = forwardedProtocol || request.nextUrl.protocol.replace(":", "");
+  if (process.env.NODE_ENV === "production" && protocol !== "https") return false;
   const username = process.env.APP_USER;
   const password = process.env.APP_PASSWORD;
   if (!username || !password) return process.env.NODE_ENV !== "production";
