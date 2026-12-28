@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
   if (origin && origin !== request.nextUrl.origin) return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
   try {
     const body = await request.json();
-    const user = createUser({ username: String(body?.username ?? ""), displayName: String(body?.displayName ?? ""), password: String(body?.password ?? "") });
+    const user = createUser({ username: String(body?.username ?? ""), displayName: String(body?.displayName ?? ""), password: String(body?.password ?? ""), accessLevel: String(body?.accessLevel ?? "reader") as "manager" | "reader" });
     return NextResponse.json({ user }, { status: 201 });
   } catch (error) {
     const message = error instanceof Error && error.message.includes("UNIQUE") ? "Este nome de usuário já está em uso." : error instanceof Error ? error.message : "Não foi possível cadastrar o usuário.";
