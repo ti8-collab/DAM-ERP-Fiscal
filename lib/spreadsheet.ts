@@ -1,4 +1,4 @@
-import ExcelJS from "exceljs-community";
+import ExcelJS from "@andreeewill/exceljs";
 import { Readable } from "node:stream";
 import type { Freight, FreightStatus } from "@/lib/db";
 
