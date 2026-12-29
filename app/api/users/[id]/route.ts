@@ -36,6 +36,7 @@ export async function DELETE(request: NextRequest, context: Context) {
     const current=getUserRecord(id);
     if(!current) return NextResponse.json({error:"Usuário não encontrado."},{status:404});
     const actor=getSessionUser(request);
+    if(current.username?.toLowerCase()==="douglas") return NextResponse.json({error:"A conta principal douglas é protegida contra desativação."},{status:403});
     if(actor?.id===id) return NextResponse.json({error:"Você não pode excluir a própria conta enquanto estiver conectado."},{status:409});
     if (!isAdmin(request) && (current.access_level === "admin" || current.access_level === "supervisor")) {
       return NextResponse.json({error:"Supervisores só podem excluir contas de Gestores de fretes e Consulta."},{status:403});
