@@ -447,3 +447,24 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
   }
   .freight-hero .hero-truck-icon svg{width:60px!important;height:34px!important}
 }
+
+
+/* Restauração fiel do caminhão institucional aprovado anteriormente */
+.freight-hero .hero-route-line .hero-truck-icon{
+  --truck-width:94px!important;width:94px!important;height:60px!important;
+  border-radius:10px!important;background:linear-gradient(145deg,#102b1b,#07130c)!important;
+  border:1px solid #56bd7b!important;
+  box-shadow:0 0 0 5px #36b96b18,0 9px 22px #0009!important;
+  overflow:visible!important;
+  animation:hero-truck-drive 7s ease-in-out infinite alternate!important;
+}
+.freight-hero .hero-truck-icon svg{width:88px!important;height:48px!important;display:block!important;filter:drop-shadow(0 3px 4px #0009)!important}
+@keyframes hero-truck-drive{
+  0%{left:8%!important;transform:translate(-50%,-50%)}
+  100%{left:92%!important;transform:translate(-50%,-50%)}
+}
+@media(prefers-reduced-motion:reduce){.freight-hero .hero-route-line .hero-truck-icon{animation:hero-truck-drive 7s ease-in-out infinite alternate!important}}
+@media(max-width:520px){
+  .freight-hero .hero-route-line .hero-truck-icon{--truck-width:74px!important;width:74px!important;height:50px!important}
+  .freight-hero .hero-truck-icon svg{width:69px!important;height:39px!important}
+}
