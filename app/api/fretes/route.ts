@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   try {
     const records = listFreights();
-    return NextResponse.json({ value: records, Count: records.length });
+    return NextResponse.json({ value: records, Count: records.length }, { headers: { "Cache-Control": "no-store, private" } });
   } catch (error) {
     console.error("GET /api/fretes:", error);
     return NextResponse.json({ error: "Não foi possível consultar os fretes." }, { status: 500 });
