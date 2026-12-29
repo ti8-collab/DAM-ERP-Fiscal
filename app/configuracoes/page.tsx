@@ -16,7 +16,7 @@ export default function SettingsPage() {
   const [motion, setMotion] = useState(true);
   const [saved, setSaved] = useState(false);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const storedTheme = localStorage.getItem("dam-theme");
     const storedAccent = localStorage.getItem("dam-accent");
@@ -32,6 +32,7 @@ export default function SettingsPage() {
     document.documentElement.dataset.density = nextDensity;
     document.documentElement.dataset.motion = String(nextMotion);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   function save() {
     localStorage.setItem("dam-theme", theme);
