@@ -375,3 +375,27 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
   .login-pro-logo-wrap{padding:9px}
   .login-pro-logo-wrap > svg{max-width:94px;max-height:98px}
 }
+
+
+/* Login: ilustração de caminhão renderizada localmente, sem dependência de imagem */
+.login-truck-motion{
+  min-height:104px;
+  margin:12px auto 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  color:#38c878;
+  position:relative;
+}
+.login-truck-motion svg{
+  display:block;
+  filter:drop-shadow(0 8px 18px rgba(30,210,112,.24));
+}
+.login-truck-motion span{
+  color:#77c99a;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:2px;
+}
