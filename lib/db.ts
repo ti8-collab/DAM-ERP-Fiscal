@@ -90,8 +90,12 @@ export function listUsers(): AppUser[] {
 }
 
 export function updateUser(input: { id: string; username: string; displayName: string; accessLevel: AccessLevel; password?: string; allowPasswordChange?: boolean }) {
+  const current = db.prepare("SELECT username FROM users WHERE id=?").get(input.id) as {username:string}|undefined;
+  if (!current) throw new Error("Usuário não encontrado.");
+  const isProtectedAdmin = current.username.toLowerCase() === "douglas";
   const username = input.username.trim().toLowerCase();
   const displayName = input.displayName.trim();
+  if (isProtectedAdmin && (username !== "douglas" || input.accessLevel !== "admin")) throw new Error("A conta principal douglas é protegida e deve permanecer como Administrador.");
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) throw new Error("O usuário deve ter de 3 a 32 caracteres: letras, números, ponto, hífen ou sublinhado.");
   if (displayName.length < 3 || displayName.length > 80) throw new Error("Informe o nome completo (até 80 caracteres).");
   if (!["admin", "supervisor", "manager", "reader"].includes(input.accessLevel)) throw new Error("Nível de acesso inválido.");
@@ -107,7 +111,11 @@ export function updateUser(input: { id: string; username: string; displayName: s
   }
   return listUsers().find(user => user.id === input.id);
 }
-export function deactivateUser(id: string) { db.prepare("UPDATE users SET active=0 WHERE id=?").run(id); }
+export function deactivateUser(id: string) {
+  const target = db.prepare("SELECT username FROM users WHERE id=?").get(id) as {username:string}|undefined;
+  if (target?.username.toLowerCase() === "douglas") throw new Error("A conta principal douglas é protegida contra desativação.");
+  db.prepare("UPDATE users SET active=0 WHERE id=?").run(id);
+}
 export function getUserRecord(id: string) {
   const row = db.prepare("SELECT id, role, access_level FROM users WHERE id=? AND active=1").get(id) as {id:string;role:AppRole;access_level:AccessLevel}|undefined;
   return row;
@@ -164,6 +172,16 @@ function applyOneTimeAdminRecovery() {
   console.info("Recuperação administrativa de uso único aplicada.");
 }
 applyOneTimeAdminRecovery();
+
+// Bloqueia Eduardo Gomes Araujo sem apagar a conta nem seu histórico.
+function applyOneTimeEduardoBlock() {
+  const marker = "eduardo_gomes_araujo_blocked";
+  if (db.prepare("SELECT id FROM admin_recovery_once WHERE id=?").get(marker)) return;
+  const result = db.prepare("UPDATE users SET active=0 WHERE lower(trim(display_name)) LIKE '%eduardo%gomes%araujo%'").run();
+  db.prepare("INSERT INTO admin_recovery_once (id) VALUES (?)").run(marker);
+  console.info(`Bloqueio de Eduardo Gomes Araujo aplicado; contas desativadas: ${result.changes}.`);
+}
+applyOneTimeEduardoBlock();
 
 export type FreightStatus = "Pendente" | "Em análise" | "Aprovado" | "Reprovado";
 export type Freight = { solicitacao: string; transportadora: string; origem: string; destino: string; valor: number; dataSolicitacao: string; responsavel: string; status: FreightStatus; dataAtualizacao: string; observacoes: string };
