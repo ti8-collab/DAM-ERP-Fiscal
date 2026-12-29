@@ -184,3 +184,14 @@ html[data-accent="gold"] .settings-choice.selected{border-color:#d4af37;backgrou
 html[data-accent="blue"] .settings-choice.selected{border-color:#4b9fe8;background:#142c42}
 html[data-motion="false"] *,html[data-motion="false"] *:before,html[data-motion="false"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-width:760px){.settings-shell{padding:65px 14px 20px}.settings-layout{grid-template-columns:1fr}.settings-heading{padding-top:28px}.settings-heading h1{font-size:26px}.settings-options{grid-template-columns:1fr}.settings-footer{flex-direction:column}.settings-actions{justify-content:stretch}.settings-actions button{flex:1}}
+
+
+/* Preferências visuais aplicadas ao painel operacional */
+html[data-accent="gold"] .shell .nav-item.active{color:#e2c45e;background:linear-gradient(90deg,#d4af371c,#d4af3708);border-color:#8c722b55}
+html[data-accent="gold"] .shell .nav-item.active svg,html[data-accent="gold"] .shell .eyebrow,html[data-accent="gold"] .shell .request-id{color:#d4af37}
+html[data-accent="gold"] .shell .btn.primary{background:#d4af37;border-color:#d4af37;color:#211a07}
+html[data-accent="blue"] .shell .nav-item.active{color:#8fcaff;background:linear-gradient(90deg,#4b9fe81c,#4b9fe808);border-color:#4b9fe855}
+html[data-accent="blue"] .shell .nav-item.active svg,html[data-accent="blue"] .shell .eyebrow,html[data-accent="blue"] .shell .request-id{color:#4b9fe8}
+html[data-accent="blue"] .shell .btn.primary{background:#4b9fe8;border-color:#4b9fe8;color:#071c2e}
+html[data-density="compact"] .shell td{padding-top:9px;padding-bottom:9px}
+html[data-density="compact"] .shell .metric{min-height:108px;padding-top:13px;padding-bottom:13px}
