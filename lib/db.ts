@@ -198,7 +198,7 @@ function applyOneTimeAdminRecovery() {
       db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level, active, allow_password_change) VALUES (?, ?, ?, ?, 'admin', 'admin', 1, 1)")
         .run(randomBytes(16).toString("hex"), username, displayName, hashPassword(password));
     }
-    db.prepare("INSERT INTO admin_recovery_once (id) VALUES ('douglas')").run();
+    db.prepare("INSERT OR IGNORE INTO admin_recovery_once (id) VALUES ('douglas')").run();
   });
   apply();
   console.info("Recuperação administrativa de uso único aplicada.");
