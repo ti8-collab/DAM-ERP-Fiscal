@@ -39,7 +39,8 @@ export type AccessLevel = "admin" | "supervisor" | "manager" | "reader";
 export type AppUser = { id: string; username: string; displayName: string; role: AppRole; accessLevel: AccessLevel; active: boolean; allowPasswordChange: boolean; sessionVersion: number };
 type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; access_level?: AccessLevel; active: number; allow_password_change?: number; session_version?: number };
 try { db.exec("ALTER TABLE users ADD COLUMN access_level TEXT NOT NULL DEFAULT 'reader' CHECK(access_level IN ('admin','manager','reader'))"); } catch {}
-try { db.exec("ALTER TABLE users ADD COLUMN allow_password_change INTEGER NOT NULL DEFAULT 1"); } catch {}\ntry { db.exec("ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0"); } catch {}
+try { db.exec("ALTER TABLE users ADD COLUMN allow_password_change INTEGER NOT NULL DEFAULT 1"); } catch {}
+try { db.exec("ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0"); } catch {}
 // Migra bancos antigos cujo CHECK ainda não aceitava o novo nível Supervisor.
 const usersTableSql = (db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get() as {sql:string}|undefined)?.sql || "";
 if (usersTableSql.includes("CHECK(access_level IN ('admin','manager','reader'))")) {
