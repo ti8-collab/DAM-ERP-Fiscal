@@ -330,7 +330,7 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
   100%{left:92%;transform:translate(-50%,-50%)}
 }
 @media(prefers-reduced-motion:reduce){.hero-truck-icon{animation:none;left:50%}}
-html[data-motion="false"] .hero-truck-icon{animation:none;left:50%}
+/* O caminhão do painel de fretes mantém a animação ativa, independente da preferência geral de movimento. */
 .hero-route-line{background:linear-gradient(90deg,#237a45,#5ed18a 55%,#a5a77a);box-shadow:0 0 9px #39bf6b55}
 .hero-route-line i{box-shadow:0 0 7px #a8e9bc}
 .freight-hero{border-color:#326044;background:radial-gradient(ellipse at 82% 48%,#1d492e 0%,#10281a 39%,#09140d 80%)}
