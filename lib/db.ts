@@ -52,10 +52,11 @@ if (usersTableSql.includes("CHECK(access_level IN ('admin','manager','reader'))"
       active INTEGER NOT NULL DEFAULT 1,
       allow_password_change INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      access_level TEXT NOT NULL DEFAULT 'reader'
+      access_level TEXT NOT NULL DEFAULT 'reader',
+      session_version INTEGER NOT NULL DEFAULT 0
     );
-    INSERT INTO users_new (id, username, display_name, password_hash, role, active, allow_password_change, created_at, access_level)
-      SELECT id, username, display_name, password_hash, role, active, allow_password_change, created_at, access_level FROM users;
+    INSERT INTO users_new (id, username, display_name, password_hash, role, active, allow_password_change, created_at, access_level, session_version)
+      SELECT id, username, display_name, password_hash, role, active, allow_password_change, created_at, access_level, session_version FROM users;
     DROP TABLE users;
     ALTER TABLE users_new RENAME TO users;
     COMMIT;
