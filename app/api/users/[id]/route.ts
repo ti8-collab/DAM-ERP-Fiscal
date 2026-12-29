@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { countActiveAdmins, deactivateUser, getUserRecord, updateUser, type AccessLevel } from "@/lib/db";
+import { countActiveAdmins, deactivateUser, getUserRecord, listUsers, updateUser, type AccessLevel } from "@/lib/db";
 import { canManageUsers, getSessionUser, hasValidOrigin, isAdmin } from "@/lib/auth";
 
 export const runtime = "nodejs";
@@ -35,6 +35,9 @@ export async function DELETE(request: NextRequest, context: Context) {
     const {id}=await context.params;
     const current=getUserRecord(id);
     if(!current) return NextResponse.json({error:"Usuário não encontrado."},{status:404});
+    // A conta principal do sistema nunca pode ser desativada por outro usuário.
+    const targetUsername = listUsers().find(user => user.id === id)?.username?.toLowerCase();
+    if (targetUsername === "douglas") return NextResponse.json({error:"A conta principal douglas é protegida e não pode ser excluída ou desativada."},{status:409});
     const actor=getSessionUser(request);
     if(actor?.id===id) return NextResponse.json({error:"Você não pode excluir a própria conta enquanto estiver conectado."},{status:409});
     if (!isAdmin(request) && (current.access_level === "admin" || current.access_level === "supervisor")) {
