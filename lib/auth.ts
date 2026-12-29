@@ -56,13 +56,17 @@ export function hasValidOrigin(request: NextRequest) {
 
   try {
     const parsedOrigin = new URL(origin);
-    if (parsedOrigin.protocol !== "https:" && parsedOrigin.protocol !== "http:") return false;
+    const production = process.env.NODE_ENV === "production";
+    if (production ? parsedOrigin.protocol !== "https:" : !["https:", "http:"].includes(parsedOrigin.protocol)) return false;
 
-    // Em produção atrás do Railway, compare com o host público encaminhado
-    // pelo proxy. APP_BASE_URL pode ficar desatualizado após troca de domínio.
+    // Em produção atrás do Railway, compara a origem com o host público encaminhado.
     const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0].trim();
     const requestHost = (forwardedHost || request.headers.get("host") || request.nextUrl.host).toLowerCase();
-    return parsedOrigin.host.toLowerCase() === requestHost;
+    if (parsedOrigin.host.toLowerCase() !== requestHost) return false;
+
+    const fetchSite = request.headers.get("sec-fetch-site");
+    if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") return false;
+    return true;
   } catch {
     return false;
   }
