@@ -15,6 +15,8 @@ export default function Home() {
  useEffect(()=>{const saved=window.localStorage.getItem("dam-theme");if(saved==="light"||saved==="dark")setTheme(saved);},[]);
  useEffect(()=>{window.localStorage.setItem("dam-theme",theme);},[theme]);
  useEffect(()=>{fetch("/api/account/password",{cache:"no-store"}).then(r=>r.json()).then(d=>{setAccessLevel(d.accessLevel||"reader");setCurrentUserName(d.displayName||d.username||"Usuário");}).catch(()=>{setAccessLevel("reader");setCurrentUserName("Usuário");});},[]);
+ // O estado é atualizado após a resposta assíncrona da API para refletir os dados compartilhados.
+ // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{let active=true; const load=()=>fetch("/api/fretes",{cache:"no-store"}).then(async response=>{if(!response.ok) throw new Error("Falha ao consultar a base central."); return response.json();}).then(data=>{if(active)setFreights(Array.isArray(data.value)?data.value:[]);}).catch(()=>{if(active)setNotice("Não foi possível conectar à base central de fretes.");}).finally(()=>{if(active)setLoading(false);}); void load(); const interval=window.setInterval(()=>void load(),20000); return ()=>{active=false;window.clearInterval(interval);};},[]);
  const filtered=useMemo(()=>freights.filter(f=>(filter==="Todos"||f.status===filter)&&[f.solicitacao,f.transportadora,f.origem,f.destino,f.responsavel].join(" ").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").includes(query.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,""))),[freights,filter,query]);
  const total=freights.reduce((a,f)=>a+f.valor,0); const count=(s:Status)=>freights.filter(f=>f.status===s).length;
