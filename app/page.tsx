@@ -6,7 +6,7 @@ import ThemeToggle from "../components/ThemeToggle";
 
 
 function WeblerLogo({ className = "" }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 440 450" role="img" aria-label="Logo Webler" xmlns="http://www.w3.org/2000/svg">
+  return <svg className={className} viewBox="0 0 440 450" width="440" height="450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Logo Webler" xmlns="http://www.w3.org/2000/svg">
     <g fill="#5CBA57">
       <path d="M160 64c-16 18-15 43 1 61 12 13 28 19 51 19-1-26-7-43-26-54-11-7-19-14-26-26Z"/>
       <path d="M332 7c-22 27-46 50-82 79-12 10-13 32-1 55 31 8 68-4 91-29 31-33 38-73-8-105Z"/>
