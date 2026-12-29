@@ -195,3 +195,14 @@ html[data-accent="blue"] .shell .nav-item.active svg,html[data-accent="blue"] .s
 html[data-accent="blue"] .shell .btn.primary{background:#4b9fe8;border-color:#4b9fe8;color:#071c2e}
 html[data-density="compact"] .shell td{padding-top:9px;padding-bottom:9px}
 html[data-density="compact"] .shell .metric{min-height:108px;padding-top:13px;padding-bottom:13px}
+
+
+/* Login: marca Webler em destaque e marca d'água no fundo */
+.login-pro-watermark{position:absolute;z-index:-1;pointer-events:none;width:min(76vw,1050px);height:min(76vw,1050px);left:-14%;top:50%;transform:translateY(-50%);display:grid;place-items:center;opacity:.075;filter:drop-shadow(0 0 65px #20bd6b)}
+.login-pro-watermark img{display:block;width:100%;height:100%;object-fit:contain}
+.login-pro-logo-wrap{width:148px;height:148px;margin:28px 0 13px;border-radius:25px;background:linear-gradient(145deg,#123622e8,#07170ee8);border:1px solid #50d48675;box-shadow:0 0 0 8px #36c9780d,0 20px 60px #0006,inset 0 0 35px #36c97818}
+.login-pro-logo-wrap:before{inset:-8px;border-radius:31px;border-color:#4ac87930}
+.login-pro-logo-wrap img{display:block;width:112px;height:116px;object-fit:contain;opacity:1;filter:drop-shadow(0 0 16px #4bc87955)}
+html[data-theme="light"] .login-pro-watermark{opacity:.055;filter:none}
+html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,#fff,#eaf7ee);border-color:#a8d9b8}
+@media(max-width:850px){.login-pro-watermark{width:115vw;height:115vw;left:-48%;top:30%;opacity:.055}.login-pro-logo-wrap{width:116px;height:116px;margin:23px auto 12px}.login-pro-logo-wrap img{width:86px;height:90px}}
