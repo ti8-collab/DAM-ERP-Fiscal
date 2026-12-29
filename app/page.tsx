@@ -4,6 +4,19 @@ import { FormEvent, useState } from "react";
 import { ArrowRight, Eye, EyeOff, Fingerprint, LockKeyhole, ShieldCheck, UserRound, Activity } from "lucide-react";
 import ThemeToggle from "../components/ThemeToggle";
 
+
+function WeblerLogo({ className = "" }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 440 450" role="img" aria-label="Logo Webler" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#5CBA57">
+      <path d="M160 64c-16 18-15 43 1 61 12 13 28 19 51 19-1-26-7-43-26-54-11-7-19-14-26-26Z"/>
+      <path d="M332 7c-22 27-46 50-82 79-12 10-13 32-1 55 31 8 68-4 91-29 31-33 38-73-8-105Z"/>
+      <path d="M7 172h100l39 147 52-107 61-53-41 235H94L7 172Z"/>
+      <path d="M339 172h90l-79 222H245l-28-82 32-114 54 120 36-144Z"/>
+    </g>
+    <text x="220" y="438" textAnchor="middle" fill="#5CBA57" fontSize="47" fontWeight="900" fontStyle="italic" letterSpacing="-2">WEBLER</text>
+  </svg>;
+}
+
 export default function LoginPage() {
   const [username,setUsername]=useState("");
   const [password,setPassword]=useState("");
@@ -25,13 +38,13 @@ export default function LoginPage() {
 
   return <main className="login-pro">
     <div className="login-pro-grid"/>
-    <div className="login-pro-watermark" aria-hidden="true"><img src="/webler-logo.svg" alt=""/></div>
+    <div className="login-pro-watermark" aria-hidden="true"><WeblerLogo/></div>
     <div className="login-pro-orbit orbit-a"/><div className="login-pro-orbit orbit-b"/>
     <ThemeToggle/>
     <div className="login-pro-layout">
       <section className="login-pro-intro">
         <div className="login-pro-kicker"><span/> CENTRAL DE OPERAÇÕES <span className="kicker-line"/></div>
-        <div className="login-pro-logo-wrap"><img src="/webler-logo.svg" alt="Logo oficial Webler"/></div>
+        <div className="login-pro-logo-wrap"><WeblerLogo/></div>
         <div className="login-pro-title">DΛM <span>ERP FISCAL</span></div>
         <h1>Inteligência para<br/><em>cada decisão.</em></h1>
         <p>Uma visão integrada das operações, aprovações e informações estratégicas do Grupo Webler.</p>
