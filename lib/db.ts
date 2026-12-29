@@ -94,6 +94,12 @@ export function verifyUserPassword(password: string, encoded: string) {
   const actual = scryptSync(password, salt, 64);
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
+export function beginExclusiveUserSession(id: string): AppUser | undefined {
+  // Incremento atômico: qualquer login novo invalida imediatamente o token anterior.
+  const result = db.prepare("UPDATE users SET session_version = session_version + 1 WHERE id = ? AND active = 1").run(id);
+  if (result.changes !== 1) return undefined;
+  return getUserById(id);
+}
 export function findUserByUsername(username: string) {
   const row = db.prepare("SELECT * FROM users WHERE username = ? COLLATE NOCASE AND active = 1").get(username.trim()) as UserRow | undefined;
   return row ? { ...publicUser(row), passwordHash: row.password_hash } : undefined;
