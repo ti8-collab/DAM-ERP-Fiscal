@@ -47,7 +47,7 @@ export default function LoginPage() {
         <div className="login-pro-logo-wrap"><WeblerLogo/></div>
         <div className="login-pro-title">DΛM <span>ERP FISCAL</span></div>
         <h1>Inteligência para<br/><em>cada decisão.</em></h1>
-        <p>Uma visão integrada das operações, aprovações e informações estratégicas do Grupo Webler.</p>\n        
+        <p>Uma visão integrada das operações, aprovações e informações estratégicas do Grupo Webler.</p>
         <div className="login-pro-signal"><Activity size={15}/><span>SISTEMA DE GESTÃO INTEGRADA</span><i>ONLINE</i></div>
       </section>
       <section className="login-pro-card">
