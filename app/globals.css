@@ -281,3 +281,31 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
 .login-truck-motion{display:block;width:min(100%,390px);height:auto;margin:18px auto 0;filter:drop-shadow(0 10px 24px #1c9b5530)}
 @media(max-width:760px){.login-truck-motion{width:min(100%,300px);margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.login-truck-motion{animation:none}}
+
+
+/* Painel inicial: filtros globais e detalhes completos do frete */
+.home-filter-toolbar{margin:0 0 20px;background:linear-gradient(110deg,#101b14,#111a14);border:1px solid #294332;border-radius:10px;padding:14px 16px;box-shadow:0 10px 30px #0002}
+.home-filter-toolbar .search{max-width:none}
+.home-filter-count{font-size:10px;color:#8fa497;white-space:nowrap;margin-left:auto}
+.freight-click-row{cursor:pointer;transition:background .15s}
+.freight-click-row:hover,.freight-click-row:focus{background:#193023;outline:none}
+.freight-click-row:focus-visible{box-shadow:inset 0 0 0 2px #39c879}
+.row-detail-hint{display:block;color:#6eae83;font-size:8px;margin-top:4px;letter-spacing:.2px}
+.freight-modal-backdrop{position:fixed;inset:0;z-index:30;background:#020805c9;backdrop-filter:blur(8px);display:grid;place-items:center;padding:22px}
+.freight-detail-modal{width:min(760px,100%);max-height:min(88vh,850px);overflow:auto;background:linear-gradient(145deg,#142219,#0b130e);border:1px solid #31543c;border-radius:15px;box-shadow:0 30px 100px #000b;padding:25px}
+.freight-detail-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.freight-detail-head h2{font:800 23px Manrope,sans-serif;margin:8px 0 5px;color:#f0f6f1}
+.freight-detail-head p{margin:0;color:#91a095;font-size:11px}
+.freight-modal-close{border:1px solid #34513d;background:#17271c;color:#9bc9a8;border-radius:7px;padding:8px;display:grid;place-items:center;cursor:pointer}
+.freight-detail-status{display:flex;align-items:center;justify-content:space-between;margin:22px 0 17px;padding:15px 16px;background:#0a130d;border:1px solid #263d2d;border-radius:9px}
+.freight-detail-status>strong{font:800 21px Manrope,sans-serif;color:#8de1aa}
+.freight-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#294132;border:1px solid #294132;border-radius:9px;overflow:hidden}
+.freight-detail-grid>div{background:#101a13;padding:14px 15px;min-width:0}
+.freight-detail-grid small,.freight-detail-notes small{display:block;color:#7d9584;font-size:8px;letter-spacing:1px;margin-bottom:7px}
+.freight-detail-grid b{display:block;color:#e3eee6;font-size:12px;overflow-wrap:anywhere}
+.freight-detail-notes{margin-top:14px;padding:15px;background:#101a13;border:1px solid #294132;border-radius:9px}
+.freight-detail-notes p{margin:0;color:#c4d2c7;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.freight-detail-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px}
+.freight-detail-actions .status-select{height:37px;max-width:160px}
+.login-truck-motion{display:block;width:min(100%,430px);height:auto;margin:12px auto 0;filter:drop-shadow(0 14px 22px #0008)}
+@media(max-width:700px){.home-filter-toolbar{align-items:stretch;flex-wrap:wrap}.home-filter-count{width:100%;margin:0}.freight-modal-backdrop{padding:10px}.freight-detail-modal{padding:18px}.freight-detail-grid{grid-template-columns:1fr}.freight-detail-status>strong{font-size:17px}}
