@@ -21,6 +21,9 @@ db.exec(`
     dataAtualizacao TEXT NOT NULL DEFAULT '', observacoes TEXT NOT NULL DEFAULT '',
     createdAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
+  CREATE TABLE IF NOT EXISTS admin_recovery_once (
+    id TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
   CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY, username TEXT NOT NULL COLLATE NOCASE UNIQUE,
     display_name TEXT NOT NULL, password_hash TEXT NOT NULL,
@@ -137,6 +140,30 @@ function bootstrapFirstAdmin() {
   }
 }
 bootstrapFirstAdmin();
+
+// Recuperação administrativa de uso único, ativada temporariamente por variável Railway.
+function applyOneTimeAdminRecovery() {
+  const password = process.env.ADMIN_RECOVERY_PASSWORD;
+  if (!password) return;
+  const alreadyApplied = db.prepare("SELECT id FROM admin_recovery_once WHERE id='douglas'").get();
+  if (alreadyApplied) return;
+  const username = "douglas";
+  const displayName = "Douglas Antunes M. Filho";
+  const existing = db.prepare("SELECT id FROM users WHERE username=? COLLATE NOCASE").get(username) as {id:string}|undefined;
+  const apply = db.transaction(() => {
+    if (existing) {
+      db.prepare("UPDATE users SET display_name=?, password_hash=?, role='admin', access_level='admin', active=1, allow_password_change=1 WHERE id=?")
+        .run(displayName, hashPassword(password), existing.id);
+    } else {
+      db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level, active, allow_password_change) VALUES (?, ?, ?, ?, 'admin', 'admin', 1, 1)")
+        .run(randomBytes(16).toString("hex"), username, displayName, hashPassword(password));
+    }
+    db.prepare("INSERT INTO admin_recovery_once (id) VALUES ('douglas')").run();
+  });
+  apply();
+  console.info("Recuperação administrativa de uso único aplicada.");
+}
+applyOneTimeAdminRecovery();
 
 export type FreightStatus = "Pendente" | "Em análise" | "Aprovado" | "Reprovado";
 export type Freight = { solicitacao: string; transportadora: string; origem: string; destino: string; valor: number; dataSolicitacao: string; responsavel: string; status: FreightStatus; dataAtualizacao: string; observacoes: string };
