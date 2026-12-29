@@ -38,11 +38,13 @@ export default function LoginPage() {
 
   return <main className="login-pro">
     <div className="login-pro-grid"/>
+    <div className="login-pro-watermark" aria-hidden="true"><WeblerLogo/></div>
     <div className="login-pro-orbit orbit-a"/><div className="login-pro-orbit orbit-b"/>
     <ThemeToggle/>
     <div className="login-pro-layout">
       <section className="login-pro-intro">
         <div className="login-pro-kicker"><span/> CENTRAL DE OPERAÇÕES <span className="kicker-line"/></div>
+        <div className="login-pro-logo-wrap"><WeblerLogo/></div>
         <div className="login-pro-title">DΛM <span>ERP FISCAL</span></div>
         <h1>Inteligência para<br/><em>cada decisão.</em></h1>
         <p>Uma visão integrada das operações, aprovações e informações estratégicas do Grupo Webler.</p>\n        <img className="login-truck-motion" src="/freight-operations.svg" alt="Caminhão em movimento" />
