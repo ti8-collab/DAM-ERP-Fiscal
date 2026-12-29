@@ -11,13 +11,10 @@
 <ellipse cx="382" cy="257" rx="300" ry="20" fill="#000" opacity=".5" filter="url(#shadow)"/>
 <!-- trailer -->
 <path d="M72 63Q72 48 88 48H495Q510 48 510 64V204H72V63Z" fill="url(#trailer)" stroke="#c5d7ca" stroke-opacity=".5" stroke-width="2"/>
-<path d="M88 62H493V188H88V62Z" stroke="#f0f6f1" stroke-opacity=".28" stroke-width="1"/>
-<path d="M105 76H478" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+<path d="M88 62H493V188H88V62Z" stroke="#f0f6f1" stroke-opacity=".16" stroke-width="1"/>
+<path d="M105 76H478" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
 <path d="M92 195H503" stroke="#203a2b" stroke-width="5"/>
-<path d="M120 51V200M475 51V200" stroke="#e8f2eb" stroke-opacity=".18" stroke-width="2"/>
-<path d="M110 88H345V162H110Z" fill="#a9b9ad" fill-opacity=".08" stroke="#e6f0e8" stroke-opacity=".13"/>
-<path d="M363 91V164" stroke="#294c35" stroke-width="2"/>
-<path d="M376 91V164" stroke="#294c35" stroke-width="2"/>
+<path d="M120 51V200M475 51V200" stroke="#e8f2eb" stroke-opacity=".12" stroke-width="2"/>
 <!-- tractor cab -->
 <path d="M510 116H588Q604 116 615 130L667 190V222H496V134Q496 116 510 116Z" fill="url(#body)" stroke="#75bd8a" stroke-opacity=".7" stroke-width="2"/>
 <path d="M523 127H580Q590 127 598 138L628 174H523V127Z" fill="url(#glass)" stroke="#b5dfc1" stroke-opacity=".7" stroke-width="2"/>
