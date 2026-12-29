@@ -116,6 +116,15 @@ export function deactivateUser(id: string) {
   if (target?.username.toLowerCase() === "douglas") throw new Error("A conta principal douglas é protegida contra desativação.");
   db.prepare("UPDATE users SET active=0 WHERE id=?").run(id);
 }
+
+export function reactivateUser(id: string) {
+  const target = db.prepare("SELECT username FROM users WHERE id=?").get(id) as {username:string}|undefined;
+  if (!target) throw new Error("Usuário não encontrado.");
+  db.prepare("UPDATE users SET active=1 WHERE id=?").run(id);
+}
+export function getUserRecordAnyStatus(id: string) {
+  return db.prepare("SELECT id, username, role, access_level, active FROM users WHERE id=?").get(id) as ({id:string;username:string;role:AppRole;access_level:AccessLevel;active:number}|undefined);
+}
 export function getUserRecord(id: string) {
   const row = db.prepare("SELECT id, username, role, access_level FROM users WHERE id=? AND active=1").get(id) as {id:string;username:string;role:AppRole;access_level:AccessLevel}|undefined;
   return row;
