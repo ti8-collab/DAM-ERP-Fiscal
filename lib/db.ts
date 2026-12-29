@@ -117,7 +117,7 @@ export function deactivateUser(id: string) {
   db.prepare("UPDATE users SET active=0 WHERE id=?").run(id);
 }
 export function getUserRecord(id: string) {
-  const row = db.prepare("SELECT id, role, access_level FROM users WHERE id=? AND active=1").get(id) as {id:string;role:AppRole;access_level:AccessLevel}|undefined;
+  const row = db.prepare("SELECT id, username, role, access_level FROM users WHERE id=? AND active=1").get(id) as {id:string;username:string;role:AppRole;access_level:AccessLevel}|undefined;
   return row;
 }
 export function countActiveAdmins() {
