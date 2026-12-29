@@ -17,8 +17,8 @@ export default function ChartsPage(){
  const total=filtered.reduce((s,r)=>s+(Number(r.valor)||0),0);
  const statusData=statuses.map(s=>({name:s,value:filtered.filter(r=>r.status===s).length,color:colors[s]}));
  const monthData=useMemo(()=>{const map=new Map<string,{label:string;value:number;count:number}>();for(const r of filtered){const raw=(r.dataSolicitacao||"").slice(0,7);if(!/^\d{4}-\d{2}$/.test(raw))continue;const d=new Date(raw+"-01T12:00:00");const item=map.get(raw)||{label:d.toLocaleDateString("pt-BR",{month:"short",year:"2-digit"}),value:0,count:0};item.value+=Number(r.valor)||0;item.count++;map.set(raw,item);}return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(x=>x[1]);},[filtered]);
- const carriers=useMemo(()=>top(filtered.map(r=>[r.transportadora||"Não informada",Number(r.valor)||0])),[filtered]);
- const origins=useMemo(()=>top(filtered.map(r=>[r.origem||"Não informada",1])),[filtered]);
+ const carriers=useMemo(()=>top(filtered.map(r=>[r.transportadora||"Não informada",Number(r.valor)||0] as [string,number])),[filtered]);
+ const origins=useMemo(()=>top(filtered.map(r=>[r.origem||"Não informada",1] as [string,number])),[filtered]);
  const buckets=[{name:"Até R$ 1 mil",v:filtered.filter(r=>r.valor<=1000).length},{name:"R$ 1–3 mil",v:filtered.filter(r=>r.valor>1000&&r.valor<=3000).length},{name:"R$ 3–5 mil",v:filtered.filter(r=>r.valor>3000&&r.valor<=5000).length},{name:"Acima de R$ 5 mil",v:filtered.filter(r=>r.valor>5000).length}];
  const maxMonth=Math.max(1,...monthData.map(x=>x.value));const maxCarrier=Math.max(1,...carriers.map(x=>x.value));const maxOrigin=Math.max(1,...origins.map(x=>x.value));
  function toggle(k:ChartKey){setVisible(old=>old.includes(k)?old.filter(x=>x!==k):[...old,k]);}
