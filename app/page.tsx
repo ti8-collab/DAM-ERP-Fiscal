@@ -65,6 +65,6 @@ export default function LoginPage() {
         <div className="login-pro-secure"><LockKeyhole size={13}/> CONEXÃO PROTEGIDA · ACESSO MONITORADO</div>
       </section>
     </div>
-    <footer className="login-pro-footer"><span>© 2026 DΛM ERP FISCAL · GRUPO WEBLER</span><span>DESENVOLVIDO POR DOUGLAS ANTUNES M. FILHO</span><span>TECNOLOGIA DA INFORMAÇÃO</span></footer>
+    <footer className="login-pro-footer" style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"7px",textAlign:"center",width:"100%",lineHeight:1.5,padding:"18px 16px"}}><span>© 2026 DΛM ERP FISCAL · GRUPO WEBLER</span><span>DESENVOLVIDO POR DOUGLAS ANTUNES M. FILHO</span><span>TECNOLOGIA DA INFORMAÇÃO</span></footer>
   </main>;
 }
