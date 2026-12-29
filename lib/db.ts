@@ -13,6 +13,21 @@ if (process.env.NODE_ENV !== "production") globalForDb.freightDb = db;
 
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
+db.exec(`CREATE TABLE IF NOT EXISTS login_attempts (attempt_key TEXT PRIMARY KEY, failures INTEGER NOT NULL DEFAULT 0, window_started INTEGER NOT NULL, locked_until INTEGER NOT NULL DEFAULT 0);`);
+export function loginLockState(key: string) {
+ const row=db.prepare("SELECT failures,window_started,locked_until FROM login_attempts WHERE attempt_key=?").get(key) as {failures:number;window_started:number;locked_until:number}|undefined;
+ const now=Date.now(); if(!row)return {blocked:false,retryAfter:0};
+ if(row.locked_until>now)return {blocked:true,retryAfter:Math.ceil((row.locked_until-now)/1000)};
+ if(now-row.window_started>900000){db.prepare("DELETE FROM login_attempts WHERE attempt_key=?").run(key);}
+ return {blocked:false,retryAfter:0};
+}
+export function recordFailedLogin(key:string) {
+ const now=Date.now(); const row=db.prepare("SELECT failures,window_started FROM login_attempts WHERE attempt_key=?").get(key) as {failures:number;window_started:number}|undefined;
+ if(!row||now-row.window_started>900000){db.prepare("INSERT INTO login_attempts(attempt_key,failures,window_started,locked_until) VALUES(?,1,?,0) ON CONFLICT(attempt_key) DO UPDATE SET failures=1,window_started=excluded.window_started,locked_until=0").run(key,now);return;}
+ const failures=row.failures+1; db.prepare("UPDATE login_attempts SET failures=?,locked_until=? WHERE attempt_key=?").run(failures,failures>=5?now+900000:0,key);
+}
+export function clearLoginFailures(key:string){db.prepare("DELETE FROM login_attempts WHERE attempt_key=?").run(key);}
+
 db.exec(`
   CREATE TABLE IF NOT EXISTS freights (
     solicitacao TEXT PRIMARY KEY, transportadora TEXT NOT NULL DEFAULT '', origem TEXT NOT NULL DEFAULT '',
@@ -111,7 +126,7 @@ export function updateUser(input: { id: string; username: string; displayName: s
   if (input.accessLevel === "admin") db.prepare("UPDATE users SET role='admin' WHERE id=?").run(input.id);
   else db.prepare("UPDATE users SET role='user' WHERE id=?").run(input.id);
   if (input.password) {
-    db.prepare("UPDATE users SET username=?, display_name=?, access_level=?, password_hash=?, allow_password_change=? WHERE id=?")
+    db.prepare("UPDATE users SET username=?, display_name=?, access_level=?, password_hash=?, allow_password_change=?, session_version=session_version+1 WHERE id=?")
       .run(username, displayName, input.accessLevel, hashPassword(input.password), input.allowPasswordChange === false ? 0 : 1, input.id);
   } else {
     db.prepare("UPDATE users SET username=?, display_name=?, access_level=?, allow_password_change=? WHERE id=?")
@@ -122,13 +137,13 @@ export function updateUser(input: { id: string; username: string; displayName: s
 export function deactivateUser(id: string) {
   const target = db.prepare("SELECT username FROM users WHERE id=?").get(id) as {username:string}|undefined;
   if (target?.username.toLowerCase() === "douglas") throw new Error("A conta principal douglas é protegida contra desativação.");
-  db.prepare("UPDATE users SET active=0 WHERE id=?").run(id);
+  db.prepare("UPDATE users SET active=0, session_version=session_version+1 WHERE id=?").run(id);
 }
 
 export function reactivateUser(id: string) {
   const target = db.prepare("SELECT username FROM users WHERE id=?").get(id) as {username:string}|undefined;
   if (!target) throw new Error("Usuário não encontrado.");
-  db.prepare("UPDATE users SET active=1 WHERE id=?").run(id);
+  db.prepare("UPDATE users SET active=1, session_version=session_version+1 WHERE id=?").run(id);
 }
 export function getUserRecordAnyStatus(id: string) {
   return db.prepare("SELECT id, username, role, access_level, active FROM users WHERE id=?").get(id) as ({id:string;username:string;role:AppRole;access_level:AccessLevel;active:number}|undefined);
@@ -177,7 +192,7 @@ function applyOneTimeAdminRecovery() {
   const existing = db.prepare("SELECT id FROM users WHERE username=? COLLATE NOCASE").get(username) as {id:string}|undefined;
   const apply = db.transaction(() => {
     if (existing) {
-      db.prepare("UPDATE users SET display_name=?, password_hash=?, role='admin', access_level='admin', active=1, allow_password_change=1 WHERE id=?")
+      db.prepare("UPDATE users SET display_name=?, password_hash=?, role='admin', access_level='admin', active=1, allow_password_change=1, session_version=session_version+1 WHERE id=?")
         .run(displayName, hashPassword(password), existing.id);
     } else {
       db.prepare("INSERT INTO users (id, username, display_name, password_hash, role, access_level, active, allow_password_change) VALUES (?, ?, ?, ?, 'admin', 'admin', 1, 1)")
@@ -236,5 +251,5 @@ export function changeOwnPassword(id: string, currentPassword: string, newPasswo
   if (!row.allow_password_change) throw new Error("A alteração de senha não está liberada para esta conta. Solicite ao administrador.");
   if (!verifyUserPassword(currentPassword,row.password_hash)) throw new Error("A senha atual está incorreta.");
   if (newPassword.length < 1 || newPassword.length > 128) throw new Error("A senha deve ter entre 1 e 128 caracteres.");
-  db.prepare("UPDATE users SET password_hash=? WHERE id=?").run(hashPassword(newPassword),id);
+  db.prepare("UPDATE users SET password_hash=?, session_version=session_version+1 WHERE id=?").run(hashPassword(newPassword),id);
 }
