@@ -5,7 +5,7 @@ import {
   sessionCookieName,
   sessionDurationSeconds,
 } from "@/lib/auth";
-import { findUserByUsername, verifyUserPassword, loginLockState, recordFailedLogin, clearLoginFailures } from "@/lib/db";
+import { beginExclusiveUserSession, findUserByUsername, verifyUserPassword, loginLockState, recordFailedLogin, clearLoginFailures } from "@/lib/db";
 
 export const runtime = "nodejs";
 
@@ -43,6 +43,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const sessionUser = beginExclusiveUserSession(user.id);
+    if (!sessionUser) return NextResponse.json({ error: "Esta conta não está mais ativa." }, { status: 401 });
     clearLoginFailures(attemptKey);
     const response = NextResponse.json({
       ok: true,
@@ -55,7 +57,7 @@ export async function POST(request: NextRequest) {
 
     response.cookies.set({
       name: sessionCookieName,
-      value: createSessionToken(user),
+      value: createSessionToken(sessionUser),
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
