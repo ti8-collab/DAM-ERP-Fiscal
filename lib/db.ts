@@ -104,6 +104,10 @@ export function findUserByUsername(username: string) {
   const row = db.prepare("SELECT * FROM users WHERE username = ? COLLATE NOCASE AND active = 1").get(username.trim()) as UserRow | undefined;
   return row ? { ...publicUser(row), passwordHash: row.password_hash } : undefined;
 }
+export function revokeUserSession(id: string) {
+  db.prepare("UPDATE users SET session_version=session_version+1 WHERE id=? AND active=1").run(id);
+}
+
 export function disconnectUserSessions(id: string) {
   const target = db.prepare("SELECT username FROM users WHERE id=? AND active=1").get(id) as {username:string}|undefined;
   if (!target) throw new Error("Usuário ativo não encontrado.");
