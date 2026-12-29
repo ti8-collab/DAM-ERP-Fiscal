@@ -206,3 +206,13 @@ html[data-density="compact"] .shell .metric{min-height:108px;padding-top:13px;pa
 html[data-theme="light"] .login-pro-watermark{opacity:.055;filter:none}
 html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,#fff,#eaf7ee);border-color:#a8d9b8}
 @media(max-width:850px){.login-pro-watermark{width:115vw;height:115vw;left:-48%;top:30%;opacity:.055}.login-pro-logo-wrap{width:116px;height:116px;margin:23px auto 12px}.login-pro-logo-wrap img{width:86px;height:90px}}
+
+
+/* FIX: marca d'água Webler visível acima do fundo */
+.login-pro{isolation:isolate;position:relative}
+.login-pro-watermark{z-index:0!important;left:-8%;top:50%;width:min(82vw,1120px);height:min(82vw,1120px);opacity:.13!important;filter:drop-shadow(0 0 70px #20bd6b55)!important}
+.login-pro-watermark img{width:100%;height:100%;object-fit:contain}
+.login-pro-layout,.login-pro-footer{z-index:2;position:relative}
+.login-pro-logo-wrap{width:154px;height:154px;margin:25px 0 14px}
+.login-pro-logo-wrap img{width:122px;height:128px;object-fit:contain;display:block}
+@media(max-width:850px){.login-pro-watermark{width:120vw;height:120vw;left:-43%;top:35%;opacity:.075!important}.login-pro-logo-wrap{width:122px;height:122px;margin:22px auto 12px}.login-pro-logo-wrap img{width:94px;height:98px}}
