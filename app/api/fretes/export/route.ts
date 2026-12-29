@@ -4,6 +4,12 @@ import { hasValidOrigin, isAuthorized } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
+const safeSpreadsheetText = (value: unknown, max = 500) => {
+  const text = String(value ?? "").slice(0, max);
+  // Evita que conteúdo importado seja interpretado como fórmula pelo Excel.
+  return /^[\\s\\u0000-\\u001f]*[=+@-]/.test(text) ? "'" + text : text;
+};
+
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   if (!hasValidOrigin(request)) {
@@ -34,16 +40,16 @@ export async function POST(request: NextRequest) {
     ];
     for (const item of body.value) {
       sheet.addRow({
-        solicitacao: String(item?.solicitacao ?? "").slice(0, 120),
-        transportadora: String(item?.transportadora ?? "").slice(0, 500),
-        origem: String(item?.origem ?? "").slice(0, 500),
-        destino: String(item?.destino ?? "").slice(0, 500),
+        solicitacao: safeSpreadsheetText(item?.solicitacao, 120),
+        transportadora: safeSpreadsheetText(item?.transportadora, 500),
+        origem: safeSpreadsheetText(item?.origem, 500),
+        destino: safeSpreadsheetText(item?.destino, 500),
         valor: Number.isFinite(Number(item?.valor)) ? Number(item.valor) : 0,
-        dataSolicitacao: String(item?.dataSolicitacao ?? "").slice(0, 30),
-        responsavel: String(item?.responsavel ?? "").slice(0, 500),
-        status: String(item?.status ?? "").slice(0, 30),
-        dataAtualizacao: String(item?.dataAtualizacao ?? "").slice(0, 30),
-        observacoes: String(item?.observacoes ?? "").slice(0, 2000),
+        dataSolicitacao: safeSpreadsheetText(item?.dataSolicitacao, 30),
+        responsavel: safeSpreadsheetText(item?.responsavel, 500),
+        status: safeSpreadsheetText(item?.status, 30),
+        dataAtualizacao: safeSpreadsheetText(item?.dataAtualizacao, 30),
+        observacoes: safeSpreadsheetText(item?.observacoes, 2000),
       });
     }
     sheet.getRow(1).font = { bold: true, color: { argb: "FFD4AF37" } };
