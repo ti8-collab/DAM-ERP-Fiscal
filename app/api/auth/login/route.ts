@@ -5,7 +5,7 @@ import {
   sessionCookieName,
   sessionDurationSeconds,
 } from "@/lib/auth";
-import { findUserByUsername, verifyUserPassword } from "@/lib/db";
+import { findUserByUsername, verifyUserPassword, loginLockState, recordFailedLogin, clearLoginFailures } from "@/lib/db";
 
 export const runtime = "nodejs";
 
@@ -29,14 +29,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
+    const attemptKey = `${ip}:${username.toLowerCase()}`;
+    const lock = loginLockState(attemptKey);
+    if (lock.blocked) return NextResponse.json({ error: "Muitas tentativas. Aguarde 15 minutos antes de tentar novamente." }, { status: 429, headers: { "Retry-After": String(lock.retryAfter) } });
+
     const user = findUserByUsername(username);
     if (!user || !verifyUserPassword(password, user.passwordHash)) {
+      recordFailedLogin(attemptKey);
       return NextResponse.json(
         { error: "Usuário ou senha inválidos." },
         { status: 401 },
       );
     }
 
+    clearLoginFailures(attemptKey);
     const response = NextResponse.json({
       ok: true,
       user: {
