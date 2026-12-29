@@ -28,7 +28,7 @@ export function getSessionUser(request: NextRequest): AppUser | null {
     if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return null;
     const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { id?: string; exp?: number; sv?: number };
     if (!data.id || !data.exp || data.exp <= Math.floor(Date.now() / 1000)) return null;
-    const user = getUserById(data.id);\n    if (!user || data.sv !== user.sessionVersion) return null;\n    return user;
+    const user = getUserById(data.id);\n    if (!user || (data.sv ?? 0) !== user.sessionVersion) return null;\n    return user;
   } catch { return null; }
 }
 export function isAuthorized(request: NextRequest) {
