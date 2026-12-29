@@ -276,3 +276,8 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
 .home-chart-settings input{width:16px;height:16px;accent-color:#5cba57}
 .home-chart-settings>span{font-size:11px;color:var(--muted,#89939d);margin-left:auto}
 @media(max-width:640px){.home-chart-toolbar{align-items:flex-start;flex-direction:column}.home-chart-settings>span{width:100%;margin-left:0}}
+
+/* Caminhão animado na tela inicial */
+.login-truck-motion{display:block;width:min(100%,390px);height:auto;margin:18px auto 0;filter:drop-shadow(0 10px 24px #1c9b5530)}
+@media(max-width:760px){.login-truck-motion{width:min(100%,300px);margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.login-truck-motion{animation:none}}
