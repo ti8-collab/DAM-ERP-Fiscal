@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import ThemeToggle from "../components/ThemeToggle";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -30,7 +31,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="simple-login">
+    <main className="simple-login"><ThemeToggle/>
       <form className="simple-login-card" onSubmit={handleSubmit}>
         <img className="webler-login-logo" src="/logo-webler.svg" alt="Webler" />
         <div className="simple-login-brand"><strong>DΛM ERP Fiscal</strong></div>
