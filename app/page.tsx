@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { ArrowRight, Eye, EyeOff, Fingerprint, LockKeyhole, ShieldCheck, UserRound, Activity } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Fingerprint, LockKeyhole, ShieldCheck, UserRound, Activity, Truck } from "lucide-react";
 import ThemeToggle from "../components/ThemeToggle";
 
 
