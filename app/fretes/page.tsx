@@ -12,6 +12,7 @@ const norm = (s:string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u0
 
 export default function Home() {
  const [freights,setFreights]=useState<Freight[]>([]); const [accessLevel,setAccessLevel]=useState<"admin"|"manager"|"reader">("reader"); const [currentUserName,setCurrentUserName]=useState("Usuário"); const canManage=accessLevel==="admin"||accessLevel==="manager"; const isAdmin=accessLevel==="admin"; const roleLabel=accessLevel==="admin"?"Administrador":accessLevel==="manager"?"Gestor":"Consulta"; const initials=currentUserName.split(" ").filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase()||"U"; const [query,setQuery]=useState(""); const [filter,setFilter]=useState("Todos"); const [notice,setNotice]=useState(""); const [menu,setMenu]=useState(false); const [loading,setLoading]=useState(true); const [theme,setTheme]=useState<"dark"|"light">("dark"); const inputRef=useRef<HTMLInputElement>(null);
+ // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{const saved=window.localStorage.getItem("dam-theme");if(saved==="light"||saved==="dark")setTheme(saved);},[]);
  useEffect(()=>{window.localStorage.setItem("dam-theme",theme);},[theme]);
  useEffect(()=>{fetch("/api/account/password",{cache:"no-store"}).then(r=>r.json()).then(d=>{setAccessLevel(d.accessLevel||"reader");setCurrentUserName(d.displayName||d.username||"Usuário");}).catch(()=>{setAccessLevel("reader");setCurrentUserName("Usuário");});},[]);
