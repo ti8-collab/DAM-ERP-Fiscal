@@ -25,13 +25,13 @@ export default function LoginPage() {
 
   return <main className="login-pro">
     <div className="login-pro-grid"/>
-    <div className="login-pro-watermark" aria-hidden="true"><img src="/logo-webler.svg" alt=""/></div>
+    <div className="login-pro-watermark" aria-hidden="true"><img src="/webler-logo.svg" alt=""/></div>
     <div className="login-pro-orbit orbit-a"/><div className="login-pro-orbit orbit-b"/>
     <ThemeToggle/>
     <div className="login-pro-layout">
       <section className="login-pro-intro">
         <div className="login-pro-kicker"><span/> CENTRAL DE OPERAÇÕES <span className="kicker-line"/></div>
-        <div className="login-pro-logo-wrap"><img src="/logo-webler.svg" alt="Logo oficial Webler"/></div>
+        <div className="login-pro-logo-wrap"><img src="/webler-logo.svg" alt="Logo oficial Webler"/></div>
         <div className="login-pro-title">DΛM <span>ERP FISCAL</span></div>
         <h1>Inteligência para<br/><em>cada decisão.</em></h1>
         <p>Uma visão integrada das operações, aprovações e informações estratégicas do Grupo Webler.</p>
