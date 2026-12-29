@@ -54,11 +54,11 @@ export default function LoginPage() {
         <div className="login-pro-card-top"><div className="login-pro-card-icon"><Fingerprint size={21}/></div><div><span>ACESSO SEGURO</span><small>IDENTIFICAÇÃO DO USUÁRIO</small></div><ShieldCheck size={18} className="login-pro-shield"/></div>
         <h2>Bem-vindo de volta.</h2>
         <p className="login-pro-subtitle">Entre com suas credenciais para acessar o ambiente.</p>
-        <form onSubmit={handleSubmit}>
+        <form method="post" onSubmit={handleSubmit}>
           <label htmlFor="username">USUÁRIO</label>
-          <div className="login-pro-field"><UserRound size={17}/><input id="username" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} placeholder="Informe seu usuário" required/></div>
+          <div className="login-pro-field"><UserRound size={17}/><input id="username" name="username" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} placeholder="Informe seu usuário" required/></div>
           <label htmlFor="password">SENHA</label>
-          <div className="login-pro-field"><LockKeyhole size={17}/><input id="password" type={showPassword?"text":"password"} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Informe sua senha" required/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Ocultar senha":"Mostrar senha"}>{showPassword?<EyeOff size={16}/>:<Eye size={16}/>}</button></div>
+          <div className="login-pro-field"><LockKeyhole size={17}/><input id="password" name="password" type={showPassword?"text":"password"} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Informe sua senha" required/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Ocultar senha":"Mostrar senha"}>{showPassword?<EyeOff size={16}/>:<Eye size={16}/>}</button></div>
           {error&&<div className="login-pro-error" role="alert">{error}</div>}
           <button className="login-pro-submit" type="submit" disabled={loading}>{loading?"AUTENTICANDO...":"ACESSAR PLATAFORMA"} <ArrowRight size={17}/></button>
         </form>
