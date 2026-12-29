@@ -36,10 +36,10 @@ db.exec(`
 
 export type AppRole = "admin" | "user";
 export type AccessLevel = "admin" | "supervisor" | "manager" | "reader";
-export type AppUser = { id: string; username: string; displayName: string; role: AppRole; accessLevel: AccessLevel; active: boolean; allowPasswordChange: boolean };
-type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; access_level?: AccessLevel; active: number; allow_password_change?: number };
+export type AppUser = { id: string; username: string; displayName: string; role: AppRole; accessLevel: AccessLevel; active: boolean; allowPasswordChange: boolean; sessionVersion: number };
+type UserRow = { id: string; username: string; display_name: string; password_hash: string; role: AppRole; access_level?: AccessLevel; active: number; allow_password_change?: number; session_version?: number };
 try { db.exec("ALTER TABLE users ADD COLUMN access_level TEXT NOT NULL DEFAULT 'reader' CHECK(access_level IN ('admin','manager','reader'))"); } catch {}
-try { db.exec("ALTER TABLE users ADD COLUMN allow_password_change INTEGER NOT NULL DEFAULT 1"); } catch {}
+try { db.exec("ALTER TABLE users ADD COLUMN allow_password_change INTEGER NOT NULL DEFAULT 1"); } catch {}\ntry { db.exec("ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0"); } catch {}
 // Migra bancos antigos cujo CHECK ainda não aceitava o novo nível Supervisor.
 const usersTableSql = (db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get() as {sql:string}|undefined)?.sql || "";
 if (usersTableSql.includes("CHECK(access_level IN ('admin','manager','reader'))")) {
@@ -64,7 +64,7 @@ if (usersTableSql.includes("CHECK(access_level IN ('admin','manager','reader'))"
 db.exec("UPDATE users SET access_level='admin' WHERE role='admin' AND access_level!='admin'");
 
 function publicUser(row: UserRow): AppUser {
-  return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, accessLevel: row.access_level || (row.role === "admin" ? "admin" : "reader"), active: row.active === 1, allowPasswordChange: row.allow_password_change !== 0 };
+  return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, accessLevel: row.access_level || (row.role === "admin" ? "admin" : "reader"), active: row.active === 1, allowPasswordChange: row.allow_password_change !== 0, sessionVersion: row.session_version ?? 0 };
 }
 function hashPassword(password: string) {
   const salt = randomBytes(16).toString("hex");
@@ -80,6 +80,12 @@ export function verifyUserPassword(password: string, encoded: string) {
 export function findUserByUsername(username: string) {
   const row = db.prepare("SELECT * FROM users WHERE username = ? COLLATE NOCASE AND active = 1").get(username.trim()) as UserRow | undefined;
   return row ? { ...publicUser(row), passwordHash: row.password_hash } : undefined;
+}
+export function disconnectUserSessions(id: string) {
+  const target = db.prepare("SELECT username FROM users WHERE id=? AND active=1").get(id) as {username:string}|undefined;
+  if (!target) throw new Error("Usuário ativo não encontrado.");
+  if (target.username.toLowerCase() === "douglas") throw new Error("A conta principal está protegida contra desconexão remota.");
+  db.prepare("UPDATE users SET session_version=session_version+1 WHERE id=?").run(id);
 }
 export function getUserById(id: string): AppUser | undefined {
   const row = db.prepare("SELECT * FROM users WHERE id = ? AND active = 1").get(id) as UserRow | undefined;
