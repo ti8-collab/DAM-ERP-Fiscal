@@ -398,3 +398,52 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
   font-weight:700;
   letter-spacing:2px;
 }
+
+
+/* Movimento explícito do caminhão no painel de fretes */
+.freight-hero .hero-route-line{
+  position:relative!important;
+  display:block!important;
+  height:4px!important;
+  min-width:0!important;
+  overflow:visible!important;
+}
+.freight-hero .hero-route-line > i{
+  position:absolute!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+}
+.freight-hero .hero-route-line > i:nth-child(1){left:12%!important}
+.freight-hero .hero-route-line > i:nth-child(2){left:50%!important}
+.freight-hero .hero-route-line > i:nth-child(3){left:88%!important}
+.freight-hero .hero-route-line .hero-truck-icon{
+  --truck-width:76px;
+  position:absolute!important;
+  left:0!important;
+  top:50%!important;
+  z-index:5!important;
+  width:var(--truck-width)!important;
+  height:49px!important;
+  display:grid!important;
+  place-items:center!important;
+  transform:translateY(-50%)!important;
+  animation:dam-truck-travel 3.8s ease-in-out infinite alternate!important;
+  will-change:left;
+}
+.freight-hero .hero-truck-icon svg{
+  width:69px!important;
+  height:39px!important;
+  display:block!important;
+}
+@keyframes dam-truck-travel{
+  0%{left:0!important}
+  100%{left:calc(100% - var(--truck-width))!important}
+}
+@media(max-width:520px){
+  .freight-hero .hero-route-line .hero-truck-icon{
+    --truck-width:66px;
+    width:66px!important;
+    height:44px!important;
+  }
+  .freight-hero .hero-truck-icon svg{width:60px!important;height:34px!important}
+}
