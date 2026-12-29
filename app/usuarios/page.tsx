@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
+import ThemeToggle from "../../components/ThemeToggle";
 import { ArrowLeft, CheckCircle2, UserPlus, Users, Pencil, Trash2, KeyRound, X, ShieldCheck, Power } from "lucide-react";
 
 type Level = "admin" | "supervisor" | "manager" | "reader";
@@ -19,7 +20,7 @@ export default function UsersPage(){
  async function remove(u:User){if(!window.confirm("Bloquear o acesso de "+u.displayName+"? A conta será preservada e poderá ser reativada depois."))return;setError("");setMessage("");try{const r=await fetch("/api/users/"+u.id,{method:"DELETE"}),d=await r.json();if(!r.ok)throw new Error(d.error||"Não foi possível bloquear.");setMessage("Acesso de "+u.displayName+" bloqueado. O histórico foi preservado.");await load();}catch(e){setError(e instanceof Error?e.message:"Falha ao bloquear acesso.");}}
  async function disconnect(u:User){if(!window.confirm("Desconectar "+u.displayName+" de todos os dispositivos? A sessão será encerrada imediatamente e a pessoa precisará entrar novamente. A conta e os dados serão preservados."))return;setError("");setMessage("");try{const r=await fetch("/api/users/"+u.id+"/disconnect",{method:"POST"}),d=await r.json();if(!r.ok)throw new Error(d.error||"Não foi possível desconectar.");setMessage("Todas as sessões de "+u.displayName+" foram encerradas. A conta continua ativa.");}catch(e){setError(e instanceof Error?e.message:"Falha ao desconectar usuário.");}}
  async function reactivate(u:User){if(!window.confirm("Reativar o acesso de "+u.displayName+"?"))return;setError("");setMessage("");try{const r=await fetch("/api/users/"+u.id+"/reactivate",{method:"POST"}),d=await r.json();if(!r.ok)throw new Error(d.error||"Não foi possível reativar.");setMessage("Acesso de "+u.displayName+" reativado.");await load();}catch(e){setError(e instanceof Error?e.message:"Falha ao reativar acesso.");}}
- return <main className="users-shell"><div className="users-wrap">
+ return <main className="users-shell"><ThemeToggle/><div className="users-wrap">
  <header className="users-header"><div className="users-brand"><img src="/logo-webler.svg" alt="Webler" className="users-logo"/><div><b>DΛM ERP FISCAL</b><small>GRUPO WEBLER · GESTÃO INTELIGENTE</small></div></div><Link href="/fretes" className="users-back"><ArrowLeft size={15}/> Voltar ao sistema</Link></header>
  <div className="users-title"><span>ADMINISTRAÇÃO DO SISTEMA</span><h1>Gestão de usuários</h1><p>Desconecte sessões remotamente, gerencie acessos e acompanhe os níveis de permissão.</p></div>
  {message&&<div className="users-success"><CheckCircle2 size={16}/>{message}</div>}{error&&<div className="users-error">{error}</div>}
