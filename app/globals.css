@@ -320,3 +320,8 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
 .hero-visual-bottom{padding-top:12px;border-top:1px solid #ffffff12}.hero-visual-bottom>span:first-child svg{color:#67d58e}.hero-visual-bottom>span:last-child{color:#9ab2a0}.hero-visual-bottom b{color:#5dcc86}
 @media(max-width:850px){.freight-hero{grid-template-columns:1fr;gap:20px;padding:23px}.freight-hero-copy h2{max-width:600px}.freight-hero-visual{max-width:560px;width:100%}}
 @media(max-width:520px){.freight-hero{padding:19px}.freight-hero-copy h2{font-size:23px}.freight-hero-visual{padding:15px}.hero-visual-top>span,.hero-visual-bottom>span{font-size:7px;letter-spacing:.6px}}
+
+/* Correção do caminhão no fluxo logístico: centralizado e sem deformação */
+.hero-route-line{position:relative;min-width:0}
+.hero-truck-icon{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);width:38px;height:34px;display:grid;place-items:center;border:1px solid #4a8d5d;border-radius:8px;background:#10251a;color:#8be0a7;box-shadow:0 4px 12px #0005}
+.hero-truck-icon svg{display:block;flex:none;stroke-width:1.9}
