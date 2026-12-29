@@ -15,6 +15,8 @@ export async function PATCH(request:NextRequest){
  try{
   const body=await request.json();
   changeOwnPassword(user.id,String(body?.currentPassword??""),String(body?.newPassword??""));
-  return NextResponse.json({ok:true});
+  const response=NextResponse.json({ok:true});
+  response.cookies.set({name:"dam_erp_session",value:"",httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/",maxAge:0});
+  return response;
  }catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Não foi possível alterar a senha."},{status:400});}
 }
