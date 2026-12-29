@@ -25,6 +25,7 @@ export default function LoginPage() {
 
   return <main className="login-pro">
     <div className="login-pro-grid"/>
+    <div className="login-pro-watermark" aria-hidden="true"><img src="/logo-webler.svg" alt=""/></div>
     <div className="login-pro-orbit orbit-a"/><div className="login-pro-orbit orbit-b"/>
     <ThemeToggle/>
     <div className="login-pro-layout">
