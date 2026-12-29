@@ -321,21 +321,19 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
 @media(max-width:850px){.freight-hero{grid-template-columns:1fr;gap:20px;padding:23px}.freight-hero-copy h2{max-width:600px}.freight-hero-visual{max-width:560px;width:100%}}
 @media(max-width:520px){.freight-hero{padding:19px}.freight-hero-copy h2{font-size:23px}.freight-hero-visual{padding:15px}.hero-visual-top>span,.hero-visual-bottom>span{font-size:7px;letter-spacing:.6px}}
 
-/* Caminhão original preservado, agora percorrendo a rota de coleta até entrega. */
-.hero-route-line{position:relative;min-width:0}
-.hero-truck-icon{position:absolute;left:8%;top:50%;z-index:2;transform:translate(-50%,-50%);width:76px;height:49px;display:grid;place-items:center;border:1px solid #56bd7b;border-radius:9px;background:linear-gradient(145deg,#102b1b,#07130c);box-shadow:0 0 0 4px #36b96b12,0 7px 18px #0008;overflow:visible;animation:hero-truck-drive 7s linear infinite alternate;will-change:left}
+/* Caminhão original: deslocamento real de ponta a ponta da faixa de rota. */
+.hero-route-line{position:relative;min-width:0;overflow:visible}
+.hero-truck-icon{--truck-width:76px;position:absolute;left:0;top:50%;z-index:3;transform:translateY(-50%);width:var(--truck-width);height:49px;display:grid;place-items:center;border:1px solid #56bd7b;border-radius:9px;background:linear-gradient(145deg,#102b1b,#07130c);box-shadow:0 0 0 4px #36b96b12,0 7px 18px #0008;overflow:visible;animation:hero-truck-drive 5s linear infinite alternate!important;will-change:left}
 .hero-truck-icon svg{width:69px;height:39px;display:block;filter:drop-shadow(0 2px 3px #0008)}
 @keyframes hero-truck-drive{
-  0%{left:8%;transform:translate(-50%,-50%)}
-  100%{left:92%;transform:translate(-50%,-50%)}
+  from{left:0;transform:translateY(-50%)}
+  to{left:calc(100% - var(--truck-width));transform:translateY(-50%)}
 }
-@media(prefers-reduced-motion:reduce){.hero-truck-icon{animation:none;left:50%}}
-/* O caminhão do painel de fretes mantém a animação ativa, independente da preferência geral de movimento. */
 .hero-route-line{background:linear-gradient(90deg,#237a45,#5ed18a 55%,#a5a77a);box-shadow:0 0 9px #39bf6b55}
 .hero-route-line i{box-shadow:0 0 7px #a8e9bc}
 .freight-hero{border-color:#326044;background:radial-gradient(ellipse at 82% 48%,#1d492e 0%,#10281a 39%,#09140d 80%)}
 .freight-hero-visual{border-color:#4d9868a0;background:linear-gradient(145deg,#123421f5,#08150df5)}
-@media(max-width:520px){.hero-truck-icon{width:66px;height:44px}.hero-truck-icon svg{width:60px;height:34px}}
+@media(max-width:520px){.hero-truck-icon{--truck-width:66px;width:var(--truck-width);height:44px}.hero-truck-icon svg{width:60px;height:34px}}
 
 
 /* Correção definitiva do logotipo SVG na tela inicial de acesso */
