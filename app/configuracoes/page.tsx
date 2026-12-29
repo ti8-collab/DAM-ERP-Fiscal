@@ -16,6 +16,7 @@ export default function SettingsPage() {
   const [motion, setMotion] = useState(true);
   const [saved, setSaved] = useState(false);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
     const storedTheme = localStorage.getItem("dam-theme");
     const storedAccent = localStorage.getItem("dam-accent");
