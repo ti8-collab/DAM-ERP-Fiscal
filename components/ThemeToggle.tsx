@@ -8,6 +8,7 @@ export default function ThemeToggle() {
   useEffect(() => {
     const saved = window.localStorage.getItem("dam-theme");
     const initial = saved === "light" ? "light" : "dark";
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(initial);
     document.documentElement.dataset.theme = initial;
   }, []);
