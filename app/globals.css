@@ -328,13 +328,13 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
 
 
 /* Caminhão institucional Webler: composição vetorial premium */
-.hero-truck-icon{width:76px;height:49px;border-radius:9px;background:linear-gradient(145deg,#102b1b,#07130c);border:1px solid #56bd7b;box-shadow:0 0 0 4px #36b96b12,0 7px 18px #0008;overflow:visible}
-.hero-truck-icon svg{width:69px;height:39px;display:block;filter:drop-shadow(0 2px 3px #0008)}
+.hero-truck-icon{width:94px;height:60px;border-radius:10px;background:linear-gradient(145deg,#102b1b,#07130c);border:1px solid #56bd7b;box-shadow:0 0 0 5px #36b96b18,0 9px 22px #0009;overflow:visible;z-index:2}
+.hero-truck-icon svg{width:88px;height:48px;display:block;filter:drop-shadow(0 3px 4px #0009)}
 .hero-route-line{background:linear-gradient(90deg,#237a45,#5ed18a 55%,#a5a77a);box-shadow:0 0 9px #39bf6b55}
 .hero-route-line i{box-shadow:0 0 7px #a8e9bc}
 .freight-hero{border-color:#326044;background:radial-gradient(ellipse at 82% 48%,#1d492e 0%,#10281a 39%,#09140d 80%)}
 .freight-hero-visual{border-color:#4d9868a0;background:linear-gradient(145deg,#123421f5,#08150df5)}
-@media(max-width:520px){.hero-truck-icon{width:67px;height:44px}.hero-truck-icon svg{width:61px;height:35px}}
+@media(max-width:520px){.hero-truck-icon{width:78px;height:51px}.hero-truck-icon svg{width:72px;height:40px}}
 
 
 /* Correção definitiva do logotipo SVG na tela inicial de acesso */
