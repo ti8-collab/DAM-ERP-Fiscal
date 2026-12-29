@@ -15,7 +15,7 @@ export async function POST(request: NextRequest, context: Context) {
     if (!target) return NextResponse.json({ error: "Usuário ativo não encontrado." }, { status: 404 });
     const actor = getSessionUser(request);
     if (actor?.id === id) return NextResponse.json({ error: "Use Sair para encerrar sua própria sessão." }, { status: 409 });
-    if (target.username.toLowerCase() === "douglas") return NextResponse.json({ error: "A conta Super Admin Pro Max está protegida." }, { status: 403 });
+    if (target.username.toLowerCase() === "douglas") return NextResponse.json({ error: "A conta principal de TI está protegida." }, { status: 403 });
     if (!isAdmin(request) && (target.access_level === "admin" || target.access_level === "supervisor")) {
       return NextResponse.json({ error: "Supervisores não podem desconectar contas administrativas." }, { status: 403 });
     }
