@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request:NextRequest){
  const user=getSessionUser(request);
  if(!user)return NextResponse.json({error:"Não autorizado."},{status:401});
- return NextResponse.json({allowed:user.allowPasswordChange,accessLevel:user.accessLevel,displayName:user.displayName,username:user.username});
+ return NextResponse.json({allowed:user.allowPasswordChange,accessLevel:user.accessLevel,displayName:user.displayName,username:user.username}, { headers: { "Cache-Control": "no-store, private" } });
 }
 export async function PATCH(request:NextRequest){
  if(!hasValidOrigin(request))return NextResponse.json({error:"Origem não autorizada."},{status:403});
