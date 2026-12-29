@@ -51,7 +51,8 @@ export function canManageUsers(request: NextRequest) {
 // diferente do host interno usado pelo NextRequest.nextUrl.
 export function hasValidOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");
-  if (!origin) return true;
+  // Requisições de escrita devem vir de uma origem explícita e correspondente ao host público.
+  if (!origin) return false;
 
   try {
     const parsedOrigin = new URL(origin);
