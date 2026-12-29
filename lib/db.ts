@@ -182,16 +182,6 @@ function applyOneTimeAdminRecovery() {
 }
 applyOneTimeAdminRecovery();
 
-// Bloqueia Eduardo Gomes Araujo sem apagar a conta nem seu histórico.
-function applyOneTimeEduardoBlock() {
-  const marker = "eduardo_gomes_araujo_blocked";
-  if (db.prepare("SELECT id FROM admin_recovery_once WHERE id=?").get(marker)) return;
-  const result = db.prepare("UPDATE users SET active=0 WHERE lower(trim(display_name)) LIKE '%eduardo%gomes%araujo%'").run();
-  db.prepare("INSERT INTO admin_recovery_once (id) VALUES (?)").run(marker);
-  console.info(`Bloqueio de Eduardo Gomes Araujo aplicado; contas desativadas: ${result.changes}.`);
-}
-applyOneTimeEduardoBlock();
-
 export type FreightStatus = "Pendente" | "Em análise" | "Aprovado" | "Reprovado";
 export type Freight = { solicitacao: string; transportadora: string; origem: string; destino: string; valor: number; dataSolicitacao: string; responsavel: string; status: FreightStatus; dataAtualizacao: string; observacoes: string };
 const allowedStatuses: FreightStatus[] = ["Pendente", "Em análise", "Aprovado", "Reprovado"];
