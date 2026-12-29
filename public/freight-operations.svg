@@ -15,9 +15,7 @@
 <path d="M105 76H478" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
 <path d="M92 195H503" stroke="#203a2b" stroke-width="5"/>
 <path d="M120 51V200M475 51V200" stroke="#e8f2eb" stroke-opacity=".18" stroke-width="2"/>
-<rect x="110" y="88" width="235" height="74" rx="5" fill="#12251a" fill-opacity=".92" stroke="#6ca77d" stroke-opacity=".45"/>
-<path d="M131 111H322M131 125H286" stroke="#9ad7ad" stroke-opacity=".42" stroke-width="3" stroke-linecap="round"/>
-<path d="M131 143H236" stroke="#9ad7ad" stroke-opacity=".24" stroke-width="2" stroke-linecap="round"/>
+<path d="M110 88H345V162H110Z" fill="#a9b9ad" fill-opacity=".08" stroke="#e6f0e8" stroke-opacity=".13"/>
 <path d="M363 91V164" stroke="#294c35" stroke-width="2"/>
 <path d="M376 91V164" stroke="#294c35" stroke-width="2"/>
 <!-- tractor cab -->
