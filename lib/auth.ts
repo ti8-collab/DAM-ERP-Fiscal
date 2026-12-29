@@ -14,7 +14,7 @@ function signature(payload: string) {
 }
 export function createSessionToken(user: AppUser) {
   const expiresAt = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
-  const payload = Buffer.from(JSON.stringify({ id: user.id, exp: expiresAt })).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({ id: user.id, exp: expiresAt, sv: user.sessionVersion })).toString("base64url");
   return payload + "." + signature(payload);
 }
 export function getSessionUser(request: NextRequest): AppUser | null {
@@ -26,9 +26,9 @@ export function getSessionUser(request: NextRequest): AppUser | null {
     const expected = Buffer.from(signature(payload), "hex");
     const actual = Buffer.from(supplied, "hex");
     if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return null;
-    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { id?: string; exp?: number };
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { id?: string; exp?: number; sv?: number };
     if (!data.id || !data.exp || data.exp <= Math.floor(Date.now() / 1000)) return null;
-    return getUserById(data.id) ?? null;
+    const user = getUserById(data.id);\n    if (!user || data.sv !== user.sessionVersion) return null;\n    return user;
   } catch { return null; }
 }
 export function isAuthorized(request: NextRequest) {
