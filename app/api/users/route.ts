@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   if (!canManageUsers(request)) return NextResponse.json({ error: "Apenas administradores e supervisores podem consultar os usuários." }, { status: 403 });
   const currentUser = getSessionUser(request);
-  return NextResponse.json({ users: listUsers(), currentUser: currentUser ? { accessLevel: currentUser.accessLevel } : null });
+  return NextResponse.json({ users: listUsers(), currentUser: currentUser ? { accessLevel: currentUser.accessLevel } : null }, { headers: { "Cache-Control": "no-store, private" } });
 }
 
 export async function POST(request: NextRequest) {
