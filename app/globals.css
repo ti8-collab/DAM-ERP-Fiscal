@@ -321,17 +321,10 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
 @media(max-width:850px){.freight-hero{grid-template-columns:1fr;gap:20px;padding:23px}.freight-hero-copy h2{max-width:600px}.freight-hero-visual{max-width:560px;width:100%}}
 @media(max-width:520px){.freight-hero{padding:19px}.freight-hero-copy h2{font-size:23px}.freight-hero-visual{padding:15px}.hero-visual-top>span,.hero-visual-bottom>span{font-size:7px;letter-spacing:.6px}}
 
-/* Correção do caminhão no fluxo logístico: centralizado e sem deformação */
+/* Caminhão original preservado, agora percorrendo a rota de coleta até entrega. */
 .hero-route-line{position:relative;min-width:0}
-.hero-truck-icon{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);width:38px;height:34px;display:grid;place-items:center;border:1px solid #4a8d5d;border-radius:8px;background:#10251a;color:#8be0a7;box-shadow:0 4px 12px #0005}
-.hero-truck-icon svg{display:block;flex:none;stroke-width:1.9}
-
-
-/* Caminhão institucional Webler: composição vetorial premium */
-.hero-truck-icon{width:94px;height:60px;border-radius:10px;background:linear-gradient(145deg,#102b1b,#07130c);border:1px solid #56bd7b;box-shadow:0 0 0 5px #36b96b18,0 9px 22px #0009;overflow:visible;z-index:2}
-.hero-truck-icon svg{width:88px;height:48px;display:block;filter:drop-shadow(0 3px 4px #0009)}
-/* O caminhão percorre continuamente a rota entre coleta e entrega. */
-.hero-truck-icon{left:8%;animation:hero-truck-drive 7s ease-in-out infinite alternate;will-change:left}
+.hero-truck-icon{position:absolute;left:8%;top:50%;z-index:2;transform:translate(-50%,-50%);width:76px;height:49px;display:grid;place-items:center;border:1px solid #56bd7b;border-radius:9px;background:linear-gradient(145deg,#102b1b,#07130c);box-shadow:0 0 0 4px #36b96b12,0 7px 18px #0008;overflow:visible;animation:hero-truck-drive 7s linear infinite alternate;will-change:left}
+.hero-truck-icon svg{width:69px;height:39px;display:block;filter:drop-shadow(0 2px 3px #0008)}
 @keyframes hero-truck-drive{
   0%{left:8%;transform:translate(-50%,-50%)}
   100%{left:92%;transform:translate(-50%,-50%)}
@@ -342,7 +335,7 @@ html[data-motion="false"] .hero-truck-icon{animation:none;left:50%}
 .hero-route-line i{box-shadow:0 0 7px #a8e9bc}
 .freight-hero{border-color:#326044;background:radial-gradient(ellipse at 82% 48%,#1d492e 0%,#10281a 39%,#09140d 80%)}
 .freight-hero-visual{border-color:#4d9868a0;background:linear-gradient(145deg,#123421f5,#08150df5)}
-@media(max-width:520px){.hero-truck-icon{width:78px;height:51px}.hero-truck-icon svg{width:72px;height:40px}}
+@media(max-width:520px){.hero-truck-icon{width:66px;height:44px}.hero-truck-icon svg{width:60px;height:34px}}
 
 
 /* Correção definitiva do logotipo SVG na tela inicial de acesso */
