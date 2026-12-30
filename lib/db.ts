@@ -230,7 +230,7 @@ const upsert = db.prepare(`
   VALUES (@solicitacao, @transportadora, @origem, @destino, @valor, @dataSolicitacao, @responsavel, @status, @dataAtualizacao, @observacoes, CURRENT_TIMESTAMP)
   ON CONFLICT(solicitacao) DO UPDATE SET transportadora=excluded.transportadora, origem=excluded.origem,
   destino=excluded.destino, valor=excluded.valor, dataSolicitacao=excluded.dataSolicitacao,
-  responsavel=excluded.responsavel, status=excluded.status, dataAtualizacao=excluded.dataAtualizacao,
+  responsavel=excluded.responsavel,
   observacoes=excluded.observacoes, updatedAt=CURRENT_TIMESTAMP
 `);
 export function listFreights(): Freight[] {
