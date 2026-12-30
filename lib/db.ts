@@ -291,10 +291,6 @@ export function listFreightAudit(solicitacao?: string) {
   return rows;
 }
 
-  if (!allowedStatuses.includes(status)) throw new Error("Status inválido.");
-  db.prepare("UPDATE freights SET status = ?, dataAtualizacao = ?, updatedAt = CURRENT_TIMESTAMP WHERE solicitacao = ?").run(status, new Date().toISOString().slice(0, 10), solicitacao);
-  return db.prepare("SELECT solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes FROM freights WHERE solicitacao = ?").get(solicitacao) as Freight | undefined;
-}
 
 export function changeOwnPassword(id: string, currentPassword: string, newPassword: string) {
   const row = db.prepare("SELECT password_hash, allow_password_change FROM users WHERE id=? AND active=1").get(id) as {password_hash:string;allow_password_change:number}|undefined;
