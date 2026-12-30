@@ -34,6 +34,11 @@ export default function SettingsPage() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
+  function previewTheme(value: Theme) { setTheme(value); document.documentElement.dataset.theme = value; }
+  function previewAccent(value: Accent) { setAccent(value); document.documentElement.dataset.accent = value; }
+  function previewDensity(value: Density) { setDensity(value); document.documentElement.dataset.density = value; }
+  function previewMotion(value: boolean) { setMotion(value); document.documentElement.dataset.motion = String(value); }
+
   function save() {
     localStorage.setItem("dam-theme", theme);
     localStorage.setItem("dam-accent", accent);
@@ -68,23 +73,23 @@ export default function SettingsPage() {
         <section className="settings-card">
           <div className="settings-card-title"><Monitor/><div><b>Aparência</b><small>Escolha como o sistema será exibido</small></div></div>
           <div className="settings-options">
-            <button className={theme === "dark" ? "settings-choice selected" : "settings-choice"} onClick={() => setTheme("dark")}><Moon/><span><b>Modo escuro</b><small>Visual escuro para ambientes com pouca luz</small></span>{theme === "dark" && <Check/>}</button>
-            <button className={theme === "light" ? "settings-choice selected" : "settings-choice"} onClick={() => setTheme("light")}><Sun/><span><b>Modo claro</b><small>Visual claro para ambientes iluminados</small></span>{theme === "light" && <Check/>}</button>
+            <button className={theme === "dark" ? "settings-choice selected" : "settings-choice"} onClick={() => previewTheme("dark")}><Moon/><span><b>Modo escuro</b><small>Visual escuro para ambientes com pouca luz</small></span>{theme === "dark" && <Check/>}</button>
+            <button className={theme === "light" ? "settings-choice selected" : "settings-choice"} onClick={() => previewTheme("light")}><Sun/><span><b>Modo claro</b><small>Visual claro para ambientes iluminados</small></span>{theme === "light" && <Check/>}</button>
           </div>
         </section>
         <section className="settings-card">
           <div className="settings-card-title"><Palette/><div><b>Cor de destaque</b><small>Personalize os elementos de ação e seleção</small></div></div>
           <div className="settings-colors">
-            {(["green","gold","blue"] as Accent[]).map((color) => <button key={color} className={accent === color ? "settings-color selected" : "settings-color"} onClick={() => setAccent(color)}><i className={"swatch "+color}/><span>{color === "green" ? "Verde Webler" : color === "gold" ? "Dourado" : "Azul"}</span>{accent === color && <Check size={15}/>}</button>)}
+            {(["green","gold","blue"] as Accent[]).map((color) => <button key={color} className={accent === color ? "settings-color selected" : "settings-color"} onClick={() => previewAccent(color)}><i className={"swatch "+color}/><span>{color === "green" ? "Verde Webler" : color === "gold" ? "Dourado" : "Azul"}</span>{accent === color && <Check size={15}/>}</button>)}
           </div>
         </section>
         <section className="settings-card">
           <div className="settings-card-title"><Type/><div><b>Densidade da interface</b><small>Ajuste o espaçamento das informações</small></div></div>
-          <div className="settings-segment"><button className={density === "comfortable" ? "active" : ""} onClick={() => setDensity("comfortable")}>Confortável</button><button className={density === "compact" ? "active" : ""} onClick={() => setDensity("compact")}>Compacta</button></div>
+          <div className="settings-segment"><button className={density === "comfortable" ? "active" : ""} onClick={() => previewDensity("comfortable")}>Confortável</button><button className={density === "compact" ? "active" : ""} onClick={() => previewDensity("compact")}>Compacta</button></div>
         </section>
         <section className="settings-card settings-preference">
           <div className="settings-card-title"><ShieldCheck/><div><b>Experiência</b><small>Preferências adicionais de navegação</small></div></div>
-          <label className="settings-switch"><span><b>Animações da interface</b><small>Transições suaves em gráficos e elementos</small></span><input type="checkbox" checked={motion} onChange={e => setMotion(e.target.checked)}/><i/></label>
+          <label className="settings-switch"><span><b>Animações da interface</b><small>Transições suaves em gráficos e elementos</small></span><input type="checkbox" checked={motion} onChange={e => previewMotion(e.target.checked)}/><i/></label>
         </section>
       </div>
       <div className="settings-actions"><button className="settings-reset" onClick={reset}><RotateCcw size={15}/> Restaurar padrão</button><button className="settings-save" onClick={save}>Salvar personalização <Check size={16}/></button></div>
