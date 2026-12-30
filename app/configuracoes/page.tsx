@@ -34,10 +34,17 @@ export default function SettingsPage() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  function previewTheme(value: Theme) { setTheme(value); document.documentElement.dataset.theme = value; }
-  function previewAccent(value: Accent) { setAccent(value); document.documentElement.dataset.accent = value; }
-  function previewDensity(value: Density) { setDensity(value); document.documentElement.dataset.density = value; }
-  function previewMotion(value: boolean) { setMotion(value); document.documentElement.dataset.motion = String(value); }
+  function previewTheme(value: Theme) { setTheme(value); }
+  function previewAccent(value: Accent) { setAccent(value); }
+  function previewDensity(value: Density) { setDensity(value); }
+  function previewMotion(value: boolean) { setMotion(value); }
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.accent = accent;
+    document.documentElement.dataset.density = density;
+    document.documentElement.dataset.motion = String(motion);
+  }, [theme, accent, density, motion]);
 
   function save() {
     localStorage.setItem("dam-theme", theme);
