@@ -822,3 +822,31 @@ footer span:last-child{color:#91a598!important;letter-spacing:1px!important}
 @media(max-width:1050px){.workflow-layout{grid-template-columns:1fr}.workflow-aside{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-aside-card{min-width:0}}
 @media(max-width:700px){.workflow-heading{align-items:flex-start;flex-direction:column}.workflow-ref{width:100%}.approval-metrics{grid-template-columns:1fr}.approval-controls{align-items:stretch;flex-direction:column}.approval-search{width:100%}.approval-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.approval-decision{align-items:stretch;flex-direction:column}.approval-decision>div{flex-wrap:wrap}.workflow-aside{grid-template-columns:1fr}.required-note{display:none}}
 @media(max-width:520px){.freight-request-form{grid-template-columns:1fr;padding:15px!important}.form-field:not(.full){grid-column:1/-1}.workflow-panel-head{padding:15px}.workflow-heading h1{font-size:24px}.approval-detail-grid{grid-template-columns:1fr 1fr}.approval-tabs button{font-size:9px;padding:7px}.approval-decision>div .btn{flex:1;justify-content:center}}
+
+/* Real Volvo FH photo in the freight route visual */
+.freight-hero .hero-route-line .hero-truck-icon{
+  --truck-width: 154px !important;
+  width:154px !important;
+  height:88px !important;
+  padding:0 !important;
+  overflow:visible !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.freight-hero .hero-truck-icon img{
+  display:block !important;
+  width:154px !important;
+  height:88px !important;
+  object-fit:contain !important;
+  filter:drop-shadow(0 5px 5px #0009) !important;
+  border-radius:3px !important;
+}
+.freight-hero .hero-route-line .hero-truck-icon{animation:hero-truck-drive 5s linear infinite alternate!important}
+@media(max-width:560px){
+  .freight-hero .hero-route-line .hero-truck-icon{--truck-width:112px!important;width:112px!important;height:68px!important}
+  .freight-hero .hero-truck-icon img{width:112px!important;height:68px!important}
+}
+.image-credit{display:block;width:100%;text-align:right;font-size:10px;color:#8b9b8f;margin-top:7px}
+.image-credit a{color:inherit;text-decoration:underline}
