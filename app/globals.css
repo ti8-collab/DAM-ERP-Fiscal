@@ -850,3 +850,12 @@ footer span:last-child{color:#91a598!important;letter-spacing:1px!important}
 }
 .image-credit{display:block;width:100%;text-align:right;font-size:10px;color:#8b9b8f;margin-top:7px}
 .image-credit a{color:inherit;text-decoration:underline}
+
+
+/* WEBLER — caminhão Volvo em imagem fixa, sem animação */
+.freight-hero .hero-route-line .hero-truck-icon{
+  animation:none!important;
+  left:50%!important;
+  transform:translate(-50%,-50%)!important;
+  will-change:auto!important;
+}
