@@ -215,7 +215,7 @@ function applyOneTimeAdminRecovery() {
 }
 applyOneTimeAdminRecovery();
 
-db.exec("ALTER TABLE freights ADD COLUMN requester_user_id TEXT");
+try { db.exec("ALTER TABLE freights ADD COLUMN requester_user_id TEXT"); } catch {}
 db.exec(`CREATE TABLE IF NOT EXISTS freight_audit (
  id TEXT PRIMARY KEY, solicitacao TEXT NOT NULL, actor_user_id TEXT NOT NULL, actor_name TEXT NOT NULL,
  action TEXT NOT NULL, previous_status TEXT, new_status TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
