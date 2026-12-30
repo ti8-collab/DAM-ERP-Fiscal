@@ -6,15 +6,7 @@ import ThemeToggle from "../components/ThemeToggle";
 
 
 function WeblerLogo({ className = "" }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 440 450" width="440" height="450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Logo Webler" xmlns="http://www.w3.org/2000/svg">
-    <g fill="#5CBA57">
-      <path d="M160 64c-16 18-15 43 1 61 12 13 28 19 51 19-1-26-7-43-26-54-11-7-19-14-26-26Z"/>
-      <path d="M332 7c-22 27-46 50-82 79-12 10-13 32-1 55 31 8 68-4 91-29 31-33 38-73-8-105Z"/>
-      <path d="M7 172h100l39 147 52-107 61-53-41 235H94L7 172Z"/>
-      <path d="M339 172h90l-79 222H245l-28-82 32-114 54 120 36-144Z"/>
-    </g>
-    <text x="220" y="438" textAnchor="middle" fill="#5CBA57" fontSize="47" fontWeight="900" fontStyle="italic" letterSpacing="-2">WEBLER</text>
-  </svg>;
+  return <img className={className} src="/logo-webler.svg" alt="Logo oficial Webler" />;
 }
 
 export default function LoginPage() {
