@@ -51,10 +51,6 @@ export default function SettingsPage() {
     localStorage.setItem("dam-accent", accent);
     localStorage.setItem("dam-density", density);
     localStorage.setItem("dam-motion", String(motion));
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.accent = accent;
-    document.documentElement.dataset.density = density;
-    document.documentElement.dataset.motion = String(motion);
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2600);
   }
@@ -63,8 +59,6 @@ export default function SettingsPage() {
     setTheme("dark"); setAccent("green"); setDensity("comfortable"); setMotion(true);
     localStorage.setItem("dam-theme", "dark"); localStorage.setItem("dam-accent", "green");
     localStorage.setItem("dam-density", "comfortable"); localStorage.setItem("dam-motion", "true");
-    document.documentElement.dataset.theme = "dark"; document.documentElement.dataset.accent = "green";
-    document.documentElement.dataset.density = "comfortable"; document.documentElement.dataset.motion = "true";
     setSaved(false);
   }
 
