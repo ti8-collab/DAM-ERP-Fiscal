@@ -215,6 +215,13 @@ function applyOneTimeAdminRecovery() {
 }
 applyOneTimeAdminRecovery();
 
+db.exec("ALTER TABLE freights ADD COLUMN requester_user_id TEXT");
+db.exec(`CREATE TABLE IF NOT EXISTS freight_audit (
+ id TEXT PRIMARY KEY, solicitacao TEXT NOT NULL, actor_user_id TEXT NOT NULL, actor_name TEXT NOT NULL,
+ action TEXT NOT NULL, previous_status TEXT, new_status TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_freight_audit_solicitacao ON freight_audit(solicitacao, created_at DESC);`);
+
 export type FreightStatus = "Pendente" | "Em análise" | "Aprovado" | "Reprovado";
 export type Freight = { solicitacao: string; transportadora: string; origem: string; destino: string; valor: number; dataSolicitacao: string; responsavel: string; status: FreightStatus; dataAtualizacao: string; observacoes: string };
 const allowedStatuses: FreightStatus[] = ["Pendente", "Em análise", "Aprovado", "Reprovado"];
@@ -249,7 +256,41 @@ export function upsertFreights(input: unknown): { imported: number; records: Fre
   db.transaction((rows: Freight[]) => rows.forEach(row => upsert.run(row)))(normalized);
   return { imported: normalized.length, records: listFreights() };
 }
-export function updateFreightStatus(solicitacao: string, status: FreightStatus): Freight | undefined {
+export function createFreightRequest(input: { solicitacao: string; transportadora: string; origem: string; destino: string; valor: number; dataSolicitacao: string; responsavel: string; observacoes: string; requesterUserId: string }) {
+  const create = db.transaction(() => {
+    db.prepare(`INSERT INTO freights (solicitacao,transportadora,origem,destino,valor,dataSolicitacao,responsavel,status,dataAtualizacao,observacoes,requester_user_id)
+      VALUES (@solicitacao,@transportadora,@origem,@destino,@valor,@dataSolicitacao,@responsavel,'Pendente',@dataSolicitacao,@observacoes,@requesterUserId)`).run(input);
+    db.prepare("INSERT INTO freight_audit (id,solicitacao,actor_user_id,actor_name,action,new_status) VALUES (?,?,?,?,?,?)")
+      .run(randomBytes(16).toString("hex"),input.solicitacao,input.requesterUserId,input.responsavel,"SOLICITADO","Pendente");
+  });
+  create();
+  return db.prepare("SELECT solicitacao,transportadora,origem,destino,valor,dataSolicitacao,responsavel,status,dataAtualizacao,observacoes FROM freights WHERE solicitacao=?").get(input.solicitacao) as Freight;
+}
+export function updateFreightStatus(solicitacao: string, status: FreightStatus, actor: AppUser): Freight | undefined {
+  if (!allowedStatuses.includes(status)) throw new Error("Status inválido.");
+  const update = db.transaction(() => {
+    const current = db.prepare("SELECT status,requester_user_id FROM freights WHERE solicitacao=?").get(solicitacao) as {status:FreightStatus;requester_user_id:string|null}|undefined;
+    if (!current) return false;
+    if (current.status === "Aprovado" || current.status === "Reprovado") throw new Error("Esta solicitação já foi finalizada e não pode ser alterada.");
+    if (current.requester_user_id && current.requester_user_id === actor.id && (status === "Aprovado" || status === "Reprovado")) throw new Error("Você não pode aprovar ou rejeitar uma solicitação criada por você.");
+    if (status === current.status) throw new Error("A solicitação já está neste status.");
+    if (status === "Pendente") throw new Error("Não é permitido retornar uma solicitação para Pendente.");
+    db.prepare("UPDATE freights SET status=?,dataAtualizacao=?,updatedAt=CURRENT_TIMESTAMP WHERE solicitacao=?")
+      .run(status,new Date().toISOString().slice(0,10),solicitacao);
+    db.prepare("INSERT INTO freight_audit (id,solicitacao,actor_user_id,actor_name,action,previous_status,new_status) VALUES (?,?,?,?,?,?,?)")
+      .run(randomBytes(16).toString("hex"),solicitacao,actor.id,actor.displayName,status==="Aprovado"?"APROVADO":status==="Reprovado"?"REJEITADO":"EM_ANALISE",current.status,status);
+    return true;
+  });
+  if (!update()) return undefined;
+  return db.prepare("SELECT solicitacao,transportadora,origem,destino,valor,dataSolicitacao,responsavel,status,dataAtualizacao,observacoes FROM freights WHERE solicitacao=?").get(solicitacao) as Freight | undefined;
+}
+export function listFreightAudit(solicitacao?: string) {
+  const rows = solicitacao
+    ? db.prepare("SELECT id,solicitacao,actor_name,action,previous_status,new_status,created_at FROM freight_audit WHERE solicitacao=? ORDER BY created_at DESC LIMIT 500").all(solicitacao)
+    : db.prepare("SELECT id,solicitacao,actor_name,action,previous_status,new_status,created_at FROM freight_audit ORDER BY created_at DESC LIMIT 500").all();
+  return rows;
+}
+
   if (!allowedStatuses.includes(status)) throw new Error("Status inválido.");
   db.prepare("UPDATE freights SET status = ?, dataAtualizacao = ?, updatedAt = CURRENT_TIMESTAMP WHERE solicitacao = ?").run(status, new Date().toISOString().slice(0, 10), solicitacao);
   return db.prepare("SELECT solicitacao, transportadora, origem, destino, valor, dataSolicitacao, responsavel, status, dataAtualizacao, observacoes FROM freights WHERE solicitacao = ?").get(solicitacao) as Freight | undefined;
