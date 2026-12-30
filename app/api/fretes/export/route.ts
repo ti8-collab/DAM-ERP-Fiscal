@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     }
 
     const workbook = new ExcelJS.Workbook();
-    workbook.creator = "DΛM ERP Fiscal";
+    workbook.creator = "WEBLER | CENTRAL DE OPERAÇÕES";
     workbook.created = new Date();
     const sheet = workbook.addWorksheet("Acompanhamento de Fretes");
     sheet.columns = [
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "Content-Disposition": 'attachment; filename="DAM_Acompanhamento_Fretes.xlsx"',
+        "Content-Disposition": 'attachment; filename="WEBLER_Acompanhamento_Fretes.xlsx"',
         "Cache-Control": "no-store",
       },
     });
