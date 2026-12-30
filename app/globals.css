@@ -518,23 +518,20 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
 }
 .freight-hero .hero-route .hero-route-line .hero-truck-icon{
   position:absolute!important;left:0!important;right:auto!important;top:50%!important;
-  width:112px!important;height:70px!important;z-index:10!important;
+  --truck-width:112px!important;width:var(--truck-width)!important;height:70px!important;z-index:10!important;
   transform:translateY(-50%)!important;
   animation:webler-truck-crossing 4.2s linear infinite!important;
   animation-play-state:running!important;will-change:left!important;
 }
 @keyframes webler-truck-crossing{
   0%{left:0!important;transform:translate(0,-50%)!important}
-  100%{left:calc(100% - 112px)!important;transform:translate(0,-50%)!important}
+  100%{left:calc(100% - var(--truck-width))!important;transform:translate(0,-50%)!important}
 }
 @media(max-width:560px){
  .freight-hero .hero-route{gap:7px!important}
  .freight-hero .hero-route .hero-route-node{flex-basis:42px!important}
  .freight-hero .hero-route .hero-route-node.destination{flex-basis:48px!important}
  .freight-hero .hero-route .hero-route-line{min-width:90px!important}
- .freight-hero .hero-route .hero-route-line .hero-truck-icon{width:76px!important;height:52px!important}
- @keyframes webler-truck-crossing{
-  0%{left:0!important;transform:translate(0,-50%)!important}
-  100%{left:calc(100% - 76px)!important;transform:translate(0,-50%)!important}
- }
+ .freight-hero .hero-route .hero-route-line .hero-truck-icon{--truck-width:76px!important;width:var(--truck-width)!important;height:52px!important}
+
 }
