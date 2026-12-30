@@ -60,7 +60,7 @@ export default function SettingsPage() {
     <ThemeToggle />
     <div className="settings-wrap">
       <header className="settings-header">
-        <div className="settings-brand"><img src="/logo-webler.svg" alt="Webler"/><div><b>DΛM ERP FISCAL</b><small>GRUPO WEBLER · CENTRAL DE PERSONALIZAÇÃO</small></div></div>
+        <div className="settings-brand"><img src="/logo-webler.svg" alt="Webler"/><div><b>WEBLER</b><small>GRUPO WEBLER · CENTRAL DE PERSONALIZAÇÃO</small></div></div>
         <Link href="/fretes" className="settings-back"><ArrowLeft size={15}/> Voltar ao sistema</Link>
       </header>
       <div className="settings-heading"><span>AMBIENTE DE TRABALHO</span><h1>Personalização</h1><p>Configure a aparência e a experiência visual do seu ambiente. As preferências ficam salvas neste navegador.</p></div>
@@ -89,7 +89,7 @@ export default function SettingsPage() {
       </div>
       <div className="settings-actions"><button className="settings-reset" onClick={reset}><RotateCcw size={15}/> Restaurar padrão</button><button className="settings-save" onClick={save}>Salvar personalização <Check size={16}/></button></div>
       {saved && <div className="settings-saved"><Check size={16}/> Preferências salvas neste navegador.</div>}
-      <footer className="settings-footer"><span>© 2026 DΛM ERP Fiscal · Grupo Webler</span><span>TECNOLOGIA DA INFORMAÇÃO</span></footer>
+      <footer className="settings-footer"><span>© 2026 WEBLER · Central de Operações</span><span>TECNOLOGIA DA INFORMAÇÃO</span></footer>
     </div>
   </main>;
 }
