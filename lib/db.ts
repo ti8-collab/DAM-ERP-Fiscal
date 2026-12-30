@@ -259,7 +259,7 @@ export function upsertFreights(input: unknown): { imported: number; records: Fre
 export function createFreightRequest(input: { solicitacao: string; transportadora: string; origem: string; destino: string; valor: number; dataSolicitacao: string; responsavel: string; observacoes: string; requesterUserId: string }) {
   const create = db.transaction(() => {
     db.prepare(`INSERT INTO freights (solicitacao,transportadora,origem,destino,valor,dataSolicitacao,responsavel,status,dataAtualizacao,observacoes,requester_user_id)
-      VALUES (@solicitacao,@transportadora,@origem,@destino,@valor,@dataSolicitacao,@responsavel,'Pendente',@dataSolicitacao,@observacoes,@requesterUserId)`).run(input);
+      VALUES (@solicitacao,@transportadora,@origem,@destino,@valor,@dataSolicitacao,@responsavel,'Pendente',@dataSolicitacao,@observacoes,@requesterUserId)`).run({ solicitacao: input.solicitacao, transportadora: input.transportadora, origem: input.origem, destino: input.destino, valor: input.valor, dataSolicitacao: input.dataSolicitacao, responsavel: input.responsavel, observacoes: input.observacoes, requesterUserId: input.requesterUserId });
     db.prepare("INSERT INTO freight_audit (id,solicitacao,actor_user_id,actor_name,action,new_status) VALUES (?,?,?,?,?,?)")
       .run(randomBytes(16).toString("hex"),input.solicitacao,input.requesterUserId,input.responsavel,"SOLICITADO","Pendente");
   });
@@ -269,10 +269,10 @@ export function createFreightRequest(input: { solicitacao: string; transportador
 export function updateFreightStatus(solicitacao: string, status: FreightStatus, actor: AppUser): Freight | undefined {
   if (!allowedStatuses.includes(status)) throw new Error("Status inválido.");
   const update = db.transaction(() => {
-    const current = db.prepare("SELECT status,requester_user_id FROM freights WHERE solicitacao=?").get(solicitacao) as {status:FreightStatus;requester_user_id:string|null}|undefined;
+    const current = db.prepare("SELECT status,requester_user_id,responsavel FROM freights WHERE solicitacao=?").get(solicitacao) as {status:FreightStatus;requester_user_id:string|null;responsavel:string}|undefined;
     if (!current) return false;
     if (current.status === "Aprovado" || current.status === "Reprovado") throw new Error("Esta solicitação já foi finalizada e não pode ser alterada.");
-    if (current.requester_user_id && current.requester_user_id === actor.id && (status === "Aprovado" || status === "Reprovado")) throw new Error("Você não pode aprovar ou rejeitar uma solicitação criada por você.");
+    if ((current.requester_user_id === actor.id || (!current.requester_user_id && current.responsavel.trim().toLocaleLowerCase() === actor.displayName.trim().toLocaleLowerCase())) && (status === "Aprovado" || status === "Reprovado")) throw new Error("Você não pode aprovar ou rejeitar uma solicitação criada por você.");
     if (status === current.status) throw new Error("A solicitação já está neste status.");
     if (status === "Pendente") throw new Error("Não é permitido retornar uma solicitação para Pendente.");
     db.prepare("UPDATE freights SET status=?,dataAtualizacao=?,updatedAt=CURRENT_TIMESTAMP WHERE solicitacao=?")
