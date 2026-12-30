@@ -39,7 +39,7 @@
   <g stroke="#d2e1d5" stroke-width="2.4" stroke-linecap="round">
    <path d="M0 -20V-13M0 13V20M-20 0H-13M13 0H20M-14 -14L-9 -9M9 9L14 14M14 -14L9 -9M-9 9L-14 14"/>
   </g>
-  <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.4s" repeatCount="indefinite"/>
+  <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.8s" repeatCount="indefinite"/>
  </g>
  <g transform="translate(431 218)">
   <circle r="35" fill="#080d09" stroke="#405348" stroke-width="5"/>
@@ -49,7 +49,7 @@
   <g stroke="#d2e1d5" stroke-width="2.4" stroke-linecap="round">
    <path d="M0 -20V-13M0 13V20M-20 0H-13M13 0H20M-14 -14L-9 -9M9 9L14 14M14 -14L9 -9M-9 9L-14 14"/>
   </g>
-  <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.4s" repeatCount="indefinite"/>
+  <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.8s" repeatCount="indefinite"/>
  </g>
  <g transform="translate(590 224)">
   <circle r="34" fill="#080d09" stroke="#405348" stroke-width="5"/>
@@ -57,7 +57,7 @@
   <circle r="12" fill="#a7b9ac" stroke="#243b2c" stroke-width="3"/>
   <circle r="4" fill="#243b2c"/>
   <g stroke="#d2e1d5" stroke-width="2.2" stroke-linecap="round"><path d="M0 -19V-12M0 12V19M-19 0H-12M12 0H19M-13 -13L-8 -8M8 8L13 13M13 -13L8 -8M-8 8L-13 13"/></g>
-  <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.4s" repeatCount="indefinite"/>
+  <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1.8s" repeatCount="indefinite"/>
  </g>
 </g>
 <path d="M685 202L701 202" stroke="#b7efc5" stroke-width="5" stroke-linecap="round"/>
