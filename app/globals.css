@@ -897,3 +897,7 @@ html[data-motion="false"] .freight-hero .hero-truck-icon .hero-wheel-spin{
 @keyframes webler-truck-original{0%{left:8%!important;transform:translate(-50%,-50%)!important}100%{left:92%!important;transform:translate(-50%,-50%)!important}}
 @keyframes webler-wheel-original{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media(max-width:560px){.freight-hero .hero-route-line .hero-truck-icon{--truck-width:78px!important;width:78px!important;height:51px!important}.freight-hero .hero-truck-icon>svg{width:78px!important;height:51px!important}}
+
+/* O caminhão agora é um SVG externo com animação própria das rodas. */
+.freight-hero .hero-truck-icon>img{display:block!important;width:94px!important;height:60px!important;max-width:none!important;object-fit:contain!important;filter:drop-shadow(0 2px 3px #0008)!important}
+@media(max-width:560px){.freight-hero .hero-truck-icon>img{width:78px!important;height:51px!important}}
