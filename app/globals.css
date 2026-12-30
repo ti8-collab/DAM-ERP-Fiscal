@@ -883,3 +883,8 @@ html[data-motion="false"] .freight-hero .hero-truck-icon .hero-wheel-spin{
     height:40px!important;
   }
 }
+
+/* CAMINHAO WEBLER: usar asset SVG local, sem dependencia de imagem externa */
+.freight-hero .hero-truck-icon{width:150px!important;height:76px!important;display:grid!important;place-items:center!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.freight-hero .hero-truck-icon img{display:block!important;width:150px!important;height:76px!important;object-fit:contain!important;max-width:none!important;user-select:none!important;pointer-events:none!important}
+@media(max-width:520px){.freight-hero .hero-truck-icon,.freight-hero .hero-truck-icon img{width:118px!important;height:60px!important}}
