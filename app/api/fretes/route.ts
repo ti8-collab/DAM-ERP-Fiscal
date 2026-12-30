@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { listFreights, upsertFreights, updateFreightStatus, type FreightStatus } from "@/lib/db";
+import { createFreightRequest, listFreights, upsertFreights, updateFreightStatus, type FreightStatus } from "@/lib/db";
 import { canManageFreights, getSessionUser, hasValidOrigin, isAuthorized } from "@/lib/auth";
 import { parseFreightSpreadsheet } from "@/lib/spreadsheet";
 
@@ -37,8 +37,8 @@ export async function POST(request: NextRequest) {
       if (transportadora.length > 160 || origem.length > 160 || destino.length > 160 || observacoes.length > 2000) return NextResponse.json({ error: "Um dos campos ultrapassou o limite permitido." }, { status: 400 });
       const solicitacao = "SOL-" + new Date().getFullYear() + "-" + randomUUID().slice(0, 8).toUpperCase();
       const today = new Date().toISOString().slice(0, 10);
-      const result = upsertFreights([{ solicitacao, transportadora, origem, destino, valor, dataSolicitacao: today, responsavel: user.displayName, status: "Pendente", dataAtualizacao: today, observacoes }]);
-      return NextResponse.json({ record: result.records.find(item => item.solicitacao === solicitacao) }, { status: 201 });
+      const record = createFreightRequest({ solicitacao, transportadora, origem, destino, valor, dataSolicitacao: today, responsavel: user.displayName, observacoes, requesterUserId: user.id });
+      return NextResponse.json({ record }, { status: 201 });
     }
     if (!canManageFreights(request)) return NextResponse.json({ error: "Seu nível de acesso não permite importar planilhas." }, { status: 403 });
     const form = await request.formData();
@@ -70,7 +70,9 @@ export async function PATCH(request: NextRequest) {
     const solicitacao = String(body?.solicitacao ?? "").trim();
     const status = String(body?.status ?? "") as FreightStatus;
     if (!solicitacao) return NextResponse.json({ error: "Solicitação não informada." }, { status: 400 });
-    const record = updateFreightStatus(solicitacao, status);
+    const actor = getSessionUser(request);
+    if (!actor) return NextResponse.json({ error: "Sessão expirada." }, { status: 401 });
+    const record = updateFreightStatus(solicitacao, status, actor);
     if (!record) return NextResponse.json({ error: "Solicitação não encontrada." }, { status: 404 });
     return NextResponse.json({ record });
   } catch (error) {
