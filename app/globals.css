@@ -548,3 +548,45 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
   from{transform:rotate(0deg)}
   to{transform:rotate(360deg)}
 }
+
+
+/* PERSONALIZAÇÃO GLOBAL v2 — temas aplicados às telas e componentes do sistema */
+html[data-theme="light"] body{background:#f3f6f4;color:#203329}
+html[data-theme="light"] .freight-hero{background:radial-gradient(ellipse at 78% 45%,#d8f0df 0%,#eaf6ed 40%,#f7faf8 82%)!important;border-color:#b9d9c3!important;box-shadow:0 14px 38px #244b3212!important;color:#203329}
+html[data-theme="light"] .freight-hero-copy h2,html[data-theme="light"] .freight-hero-copy>b{color:#203329!important}
+html[data-theme="light"] .freight-hero-copy p{color:#526b59!important}
+html[data-theme="light"] .freight-hero-visual{background:linear-gradient(145deg,#fff,#edf7f0)!important;border-color:#b9d9c3!important;box-shadow:0 10px 28px #244b3212!important}
+html[data-theme="light"] .hero-visual-top>b,html[data-theme="light"] .hero-route-node b{color:#294333!important}
+html[data-theme="light"] .hero-route-node small,html[data-theme="light"] .hero-visual-bottom>span{color:#617968!important}
+html[data-theme="light"] .freight-hero .hero-route-line{background:linear-gradient(90deg,#5da978,#25864a 52%,#5da978)!important}
+html[data-theme="light"] .freight-hero .hero-truck-icon{background:linear-gradient(145deg,#e5f6e9,#cdebd5)!important;border-color:#58a873!important;box-shadow:0 0 0 5px #25864a12,0 10px 24px #244b3220!important}
+html[data-theme="light"] .home-filter-toolbar{background:#fff!important;border-color:#dce8df!important}
+html[data-theme="light"] .analytics-card,html[data-theme="light"] .panel{background:#fff!important;border-color:#dce8df!important}
+html[data-theme="light"] .metric{background:linear-gradient(145deg,#fff,#f4f8f5)!important;border-color:#dce8df!important}
+html[data-theme="light"] .metric:before{opacity:.65}
+html[data-theme="light"] .metric-icon{background:#e4f3e8!important;color:#23844d!important}
+html[data-theme="light"] .btn.primary{color:#062311!important}
+html[data-theme="light"] .toolbar,html[data-theme="light"] .table-footer{border-color:#e1e9e3!important}
+html[data-theme="light"] .search,html[data-theme="light"] .filter-wrap{background:#f7faf8!important;border-color:#d5e2d9!important}
+html[data-theme="light"] .search input,html[data-theme="light"] .filter-wrap select{color:#26372c!important}
+html[data-theme="light"] .status-select option{background:#fff!important;color:#26372c!important}
+html[data-theme="light"] .info-icon{background:#e4f3e8!important}
+html[data-theme="light"] .settings-shell .settings-card{color:#203329}
+html[data-accent="gold"]{--gold:#d4af37;--gold2:#a98520;--green:#d4af37}
+html[data-accent="blue"]{--gold:#4b9fe8;--gold2:#287fc5;--green:#69b8f4}
+html[data-accent="green"]{--gold:#27b66a;--gold2:#16834a;--green:#31c879}
+html[data-accent="gold"] .shell .metric:before{background:linear-gradient(#e2c45e,#a98520)!important}
+html[data-accent="blue"] .shell .metric:before{background:linear-gradient(#7fc5fa,#287fc5)!important}
+html[data-accent="gold"] .shell .metric-icon{background:#382f17!important;color:#e2c45e!important}
+html[data-accent="blue"] .shell .metric-icon{background:#142c42!important;color:#8fcaff!important}
+html[data-accent="gold"] .shell .status-chart-label b,html[data-accent="gold"] .shell .chart-footnote b{color:#d4af37!important}
+html[data-accent="blue"] .shell .status-chart-label b,html[data-accent="blue"] .shell .chart-footnote b{color:#4b9fe8!important}
+html[data-accent="gold"] .shell .freight-hero{border-color:#806b2c!important}
+html[data-accent="blue"] .shell .freight-hero{border-color:#356b9b!important}
+html[data-density="compact"] .shell .content{padding-top:24px;padding-bottom:14px}
+html[data-density="compact"] .shell .panel-heading{padding-top:14px;padding-bottom:11px}
+html[data-density="compact"] .shell th{padding-top:9px;padding-bottom:9px}
+html[data-density="compact"] .shell .toolbar{padding-top:9px;padding-bottom:9px}
+html[data-density="comfortable"] .shell td{padding-top:14px;padding-bottom:14px}
+html[data-motion="false"] .freight-hero .hero-route-line .hero-truck-icon{animation:none!important;left:50%!important;transform:translate(-50%,-50%)!important}
+html[data-motion="false"] .freight-hero .hero-truck-icon .hero-wheel-spin{animation:none!important}
