@@ -1,4 +1,7 @@
 "use client";
+
+/* A inicialização da tela hidrata preferências e dados após montar no navegador. */
+/* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect,useMemo,useState } from "react";
 import { ArrowLeft,Check,CheckCircle2,Clock3,RefreshCw,Search,ShieldCheck,Truck,X,XCircle } from "lucide-react";
 type Freight={solicitacao:string;transportadora:string;origem:string;destino:string;valor:number;dataSolicitacao:string;responsavel:string;status:string;observacoes:string};
