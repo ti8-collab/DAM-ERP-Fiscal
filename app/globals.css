@@ -468,3 +468,42 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
   .freight-hero .hero-route-line .hero-truck-icon{--truck-width:74px!important;width:74px!important;height:50px!important}
   .freight-hero .hero-truck-icon svg{width:69px!important;height:39px!important}
 }
+
+
+/* WEBLER Operations — redesign executivo do painel logístico */
+.freight-hero{
+  min-height:252px!important;display:grid!important;grid-template-columns:minmax(260px,.88fr) minmax(420px,1.12fr)!important;
+  align-items:stretch!important;gap:30px!important;padding:30px 34px!important;margin:0 0 24px!important;
+  border:1px solid #286b45!important;border-radius:18px!important;
+  background:radial-gradient(ellipse at 78% 45%,#1c5a35 0%,#10321f 36%,#08160e 78%)!important;
+  box-shadow:0 18px 50px #0004,inset 0 1px #ffffff12!important;
+}
+.freight-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#6de09a18 1px,transparent 1px),linear-gradient(90deg,#6de09a18 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.freight-hero-copy{align-self:center;max-width:480px!important}
+.freight-hero-copy>span{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #5bc78355;border-radius:99px;background:#2b9b541c;font-size:9px!important;letter-spacing:1.8px!important}
+.freight-hero-copy>span:before{content:"";width:7px;height:7px;border-radius:50%;background:#6be49a;box-shadow:0 0 12px #6be49a}
+.freight-hero-copy h2{font-size:clamp(25px,2.4vw,35px)!important;line-height:1.13!important;letter-spacing:-1.1px!important;max-width:460px;margin:16px 0 11px!important}
+.freight-hero-copy p{max-width:390px;font-size:13px!important;line-height:1.75!important;color:#b0c9b8!important}
+.freight-hero-visual{align-self:center;width:100%;min-height:178px;padding:20px 22px!important;border:1px solid #5caa765c!important;border-radius:15px!important;background:linear-gradient(145deg,#0d2618ed,#07130df2)!important;box-shadow:0 12px 35px #0004,inset 0 1px #ffffff10!important}
+.hero-visual-top{padding-bottom:17px!important}
+.hero-visual-top>b{font-size:12px!important;letter-spacing:1.6px!important}
+.hero-route{min-height:84px!important;align-items:center!important}
+.hero-route-node>span{width:25px!important;height:25px!important;border:1px solid #65d48a!important;background:#173d27!important;box-shadow:0 0 0 5px #56d78614!important}
+.hero-route-node small{font-size:8px!important;letter-spacing:1.5px!important}
+.hero-route-node b{font-size:12px!important}
+.freight-hero .hero-route-line{height:3px!important;background:linear-gradient(90deg,#2a9855,#7ce7a1 52%,#2a9855)!important;box-shadow:0 0 14px #4bd77b80!important}
+.freight-hero .hero-route-line .hero-truck-icon{--truck-width:112px!important;width:112px!important;height:70px!important;border-radius:13px!important;background:linear-gradient(145deg,#153d27,#07150d)!important;border:1px solid #72d995!important;box-shadow:0 0 0 6px #3bd27619,0 13px 30px #000b!important}
+.freight-hero .hero-truck-icon svg{width:104px!important;height:56px!important}
+.hero-visual-bottom{margin-top:14px;padding-top:13px!important}
+.hero-visual-bottom>span{font-size:8px!important;letter-spacing:1.2px!important}
+.metric-grid{gap:15px!important;margin:0 0 24px!important}
+.metric{position:relative;overflow:hidden;border-radius:14px!important;padding:21px 22px!important;background:linear-gradient(145deg,#151d19,#101612)!important;border:1px solid #283c30!important;box-shadow:0 9px 25px #0002!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#69df91,#1b7843)}
+.metric:hover{transform:translateY(-3px);border-color:#43845a!important;box-shadow:0 14px 30px #0004!important}
+.metric>strong{font-size:clamp(24px,2vw,31px)!important;letter-spacing:-1px!important}
+.metric-top>span{font-size:10px!important;letter-spacing:.35px!important}
+.metric-icon{width:38px!important;height:38px!important;border-radius:11px!important;background:#1c4a2d!important}
+.home-filter-toolbar{padding:13px!important;border:1px solid #283c30!important;border-radius:13px!important;background:#101712!important;margin-bottom:18px!important}
+.analytics-card,.panel{border-radius:14px!important;border-color:#293d31!important;box-shadow:0 10px 28px #0002!important}
+@media(max-width:900px){.freight-hero{grid-template-columns:1fr!important;gap:22px!important}.freight-hero-visual{max-width:none!important}}
+@media(max-width:560px){.freight-hero{padding:21px!important;min-height:0!important;border-radius:14px!important}.freight-hero-copy h2{font-size:25px!important}.freight-hero-visual{padding:14px!important;min-height:150px!important}.freight-hero .hero-route-line .hero-truck-icon{--truck-width:76px!important;width:76px!important;height:52px!important}.freight-hero .hero-truck-icon svg{width:70px!important;height:42px!important}.metric{padding:16px!important}}
