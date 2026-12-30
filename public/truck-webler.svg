@@ -1,21 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 82" role="img" aria-label="Caminhão verde sem logotipo">
-<style>
-@keyframes wheel-spin{to{transform:rotate(360deg)}}
-.hero-wheel-spin{transform-box:fill-box;transform-origin:center;animation:wheel-spin 1.8s linear infinite}
-@media (prefers-reduced-motion:reduce){.hero-wheel-spin{animation:none}}
-</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" role="img" aria-label="Ilustração de caminhão verde de transporte">
 <defs>
-<linearGradient id="truckBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb86b"/><stop offset="1" stop-color="#116b3b"/></linearGradient>
-<linearGradient id="truckCab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d8d50"/><stop offset="1" stop-color="#0c4227"/></linearGradient>
+ <linearGradient id="trailer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48d887"/><stop offset="1" stop-color="#08713c"/></linearGradient>
+ <linearGradient id="cab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c879"/><stop offset="1" stop-color="#07502d"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9f7e7"/><stop offset="1" stop-color="#80c9a2"/></linearGradient>
+ <linearGradient id="tyre" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#303a34"/><stop offset="1" stop-color="#080d0a"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-40%" width="140%" height="190%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
-<!-- Carroceria lisa: sem logo, texto ou marca -->
-<path d="M9 13h102v43H9z" fill="url(#truckBody)" stroke="#8ceab0" stroke-width="1.8"/>
-<path d="M111 27h31l23 18v11h-54z" fill="url(#truckCab)" stroke="#8ceab0" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M122 32h17l17 13h-34z" fill="#b8e5cf" stroke="#d9f8e5" stroke-width="1"/>
-<path d="M9 56h156" stroke="#a7efbf" stroke-width="3" stroke-linecap="round"/>
-<path d="M5 47h5m155 0h7" stroke="#e0f6e7" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="39" cy="58" r="11" fill="#07120b" stroke="#9be9b5" stroke-width="3"/>
-<g class="hero-wheel-spin"><circle cx="39" cy="58" r="4" fill="#b6efc8"/><path d="M39 51v14m-7-7h14m-12-5 10 10m0-10L34 63" stroke="#07120b" stroke-width="1.7" stroke-linecap="round"/></g>
-<circle cx="139" cy="58" r="11" fill="#07120b" stroke="#9be9b5" stroke-width="3"/>
-<g class="hero-wheel-spin"><circle cx="139" cy="58" r="4" fill="#b6efc8"/><path d="M139 51v14m-7-7h14m-12-5 10 10m0-10-10 10" stroke="#07120b" stroke-width="1.7" stroke-linecap="round"/></g>
+<ellipse cx="210" cy="165" rx="185" ry="10" fill="#000" opacity=".35" filter="url(#shadow)"/>
+<!-- carreta -->
+<path d="M27 35 Q27 27 36 27 H274 Q282 27 282 35 V135 H27Z" fill="url(#trailer)" stroke="#9aefbb" stroke-width="2.5"/>
+<path d="M39 39 H269" stroke="#c4f8d7" stroke-opacity=".55" stroke-width="2"/>
+<path d="M42 47 V122 M267 47 V122" stroke="#075c32" stroke-opacity=".55" stroke-width="2"/>
+<path d="M27 130 H282 V140 H27Z" fill="#0b3f27"/>
+<path d="M48 55 H258" stroke="#d2fbe0" stroke-opacity=".25" stroke-width="1.5"/>
+<!-- chassi -->
+<path d="M18 139 H390 V151 H18Z" fill="#26342c" stroke="#63786a" stroke-width="1.5"/>
+<path d="M285 135 H389 V144 H285Z" fill="#111a14"/>
+<!-- cabine -->
+<path d="M282 72 Q282 65 291 65 H342 Q352 65 358 75 L390 111 Q395 117 395 126 V139 H282Z" fill="url(#cab)" stroke="#9aefbb" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M296 75 H339 Q345 75 350 82 L371 108 H296Z" fill="url(#glass)" stroke="#d8f8e5" stroke-width="2"/>
+<path d="M347 78 L378 109 H354 L342 78Z" fill="#a7dfbf" opacity=".75"/>
+<path d="M295 119 H387 V139 H295Z" fill="#0a4328" opacity=".65"/>
+<path d="M359 116 H391 V127 H359Z" fill="#e8f6c7" stroke="#fff3c9" stroke-width="1.5"/>
+<path d="M287 93 H295 V128 H287Z" fill="#0b4b2b"/>
+<path d="M302 139 V149 M376 139 V149" stroke="#a2e8ba" stroke-width="3"/>
+<!-- tanque e detalhes -->
+<rect x="306" y="145" width="40" height="8" rx="3" fill="#84958a" stroke="#c3d0c7"/>
+<path d="M27 141 H277" stroke="#c0f5d1" stroke-width="2" opacity=".65"/>
+<path d="M18 126 H27 V143 H18Z" fill="#e8f6c7"/>
+<path d="M396 132 H404 V143 H396Z" fill="#f0d47b"/>
+<!-- rodas -->
+<g>
+ <circle cx="91" cy="145" r="25" fill="url(#tyre)" stroke="#9aefbb" stroke-width="3"/>
+ <circle cx="91" cy="145" r="14" fill="#9aa99f" stroke="#d4e4d9" stroke-width="2"/>
+ <g class="wheel-spin" style="transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite">
+  <circle cx="91" cy="145" r="5" fill="#304239"/><path d="M91 132 V158 M78 145 H104 M82 136 L100 154 M100 136 L82 154" stroke="#35483d" stroke-width="3" stroke-linecap="round"/>
+ </g>
+</g>
+<g>
+ <circle cx="244" cy="145" r="25" fill="url(#tyre)" stroke="#9aefbb" stroke-width="3"/>
+ <circle cx="244" cy="145" r="14" fill="#9aa99f" stroke="#d4e4d9" stroke-width="2"/>
+ <g class="wheel-spin" style="transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite">
+  <circle cx="244" cy="145" r="5" fill="#304239"/><path d="M244 132 V158 M231 145 H257 M235 136 L253 154 M253 136 L235 154" stroke="#35483d" stroke-width="3" stroke-linecap="round"/>
+ </g>
+</g>
+<g>
+ <circle cx="357" cy="145" r="25" fill="url(#tyre)" stroke="#9aefbb" stroke-width="3"/>
+ <circle cx="357" cy="145" r="14" fill="#9aa99f" stroke="#d4e4d9" stroke-width="2"/>
+ <g class="wheel-spin" style="transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite">
+  <circle cx="357" cy="145" r="5" fill="#304239"/><path d="M357 132 V158 M344 145 H370 M348 136 L366 154 M366 136 L348 154" stroke="#35483d" stroke-width="3" stroke-linecap="round"/>
+ </g>
+</g>
+<path d="M8 162 H408" stroke="#4d6d58" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<style>@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.wheel-spin{animation:none!important}}</style>
 </svg>
