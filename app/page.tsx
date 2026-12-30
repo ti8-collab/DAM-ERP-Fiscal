@@ -45,7 +45,7 @@ export default function LoginPage() {
       <section className="login-pro-intro">
         <div className="login-pro-kicker"><span/> CENTRAL DE OPERAÇÕES <span className="kicker-line"/></div>
         <div className="login-pro-logo-wrap"><WeblerLogo/></div>
-        <div className="login-pro-title">DΛM <span>ERP FISCAL</span></div>
+        <div className="login-pro-title">WEBLER <span>CENTRAL DE OPERAÇÕES</span></div>
         <h1>Inteligência para<br/><em>cada decisão.</em></h1>
         <p>Uma visão integrada das operações, aprovações e informações estratégicas do Grupo Webler.</p>
         <div className="login-pro-signal"><Activity size={15}/><span>SISTEMA DE GESTÃO INTEGRADA</span><i>ONLINE</i></div>
@@ -65,6 +65,6 @@ export default function LoginPage() {
         <div className="login-pro-secure"><LockKeyhole size={13}/> CONEXÃO PROTEGIDA · ACESSO MONITORADO</div>
       </section>
     </div>
-    <footer className="login-pro-footer" style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"7px",textAlign:"center",width:"100%",lineHeight:1.5,padding:"18px 16px"}}><span>© 2026 DΛM ERP FISCAL · GRUPO WEBLER</span><span>DESENVOLVIDO POR DOUGLAS ANTUNES M. FILHO</span><span>TECNOLOGIA DA INFORMAÇÃO</span></footer>
+    <footer className="login-pro-footer" style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"7px",textAlign:"center",width:"100%",lineHeight:1.5,padding:"18px 16px"}}><span>© 2026 WEBLER · CENTRAL DE OPERAÇÕES</span><span>DESENVOLVIDO POR DOUGLAS ANTUNES M. FILHO</span><span>TECNOLOGIA DA INFORMAÇÃO</span></footer>
   </main>;
 }
