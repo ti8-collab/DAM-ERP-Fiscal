@@ -888,3 +888,12 @@ html[data-motion="false"] .freight-hero .hero-truck-icon .hero-wheel-spin{
 .freight-hero .hero-truck-icon{width:150px!important;height:76px!important;display:grid!important;place-items:center!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 .freight-hero .hero-truck-icon img{display:block!important;width:150px!important;height:76px!important;object-fit:contain!important;max-width:none!important;user-select:none!important;pointer-events:none!important}
 @media(max-width:520px){.freight-hero .hero-truck-icon,.freight-hero .hero-truck-icon img{width:118px!important;height:60px!important}}
+
+/* RESTAURACAO DO CAMINHAO ILUSTRADO ORIGINAL WEBLER */
+.freight-hero .hero-route-line .hero-truck-icon{--truck-width:94px!important;width:94px!important;height:60px!important;display:grid!important;place-items:center!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;animation:webler-truck-original 14s ease-in-out infinite alternate!important;}
+.freight-hero .hero-truck-icon>svg{display:block!important;width:94px!important;height:60px!important;max-width:none!important;filter:drop-shadow(0 2px 3px #0008)!important;}
+.freight-hero .hero-truck-icon>img{display:none!important;}
+.freight-hero .hero-truck-icon .hero-wheel-spin{transform-box:fill-box!important;transform-origin:center!important;animation:webler-wheel-original 1.8s linear infinite!important;}
+@keyframes webler-truck-original{0%{left:8%!important;transform:translate(-50%,-50%)!important}100%{left:92%!important;transform:translate(-50%,-50%)!important}}
+@keyframes webler-wheel-original{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:560px){.freight-hero .hero-route-line .hero-truck-icon{--truck-width:78px!important;width:78px!important;height:51px!important}.freight-hero .hero-truck-icon>svg{width:78px!important;height:51px!important}}
