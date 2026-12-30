@@ -36,7 +36,7 @@ function numberValue(value: unknown): number {
   const raw = stringValue(value).replace(/[^0-9,.-]/g, "");
   const normalized = raw.includes(",") ? raw.replace(/[.]/g, "").replace(",", ".") : raw;
   const result = Number(normalized);
-  return Number.isFinite(result) ? result : 0;
+  return Number.isFinite(result) ? result : Number.NaN;
 }
 
 export async function parseFreightSpreadsheet(file: File): Promise<Freight[]> {
@@ -70,17 +70,22 @@ export async function parseFreightSpreadsheet(file: File): Promise<Freight[]> {
     rows.push(record);
   }
 
-  return rows.map((row) => {
+  return rows.map((row, index) => {
     const rawStatus = stringValue(getCell(row, ["status", "situacao"]));
-    const status = rawStatus ? statuses.find(item => normalize(item) === normalize(rawStatus)) ?? "Pendente" : "";
+    const matchedStatus = rawStatus ? statuses.find(item => normalize(item) === normalize(rawStatus)) : undefined;
+    if (rawStatus && !matchedStatus) throw new Error(`Linha ${index + 2}: status desconhecido (“${rawStatus}”). Use Pendente, Em análise, Aprovado ou Reprovado.`);
+    const status = matchedStatus ?? "";
     const solicitacao = stringValue(getCell(row, ["solicitacao", "numerosolicitacao", "pedido"]));
+    const rawValue = getCell(row, ["valor", "valordofrete"]);
+    const valor = numberValue(rawValue);
+    if (stringValue(rawValue) && (!Number.isFinite(valor) || valor < 0)) throw new Error(`Linha ${index + 2}: valor inválido. Confira o valor do frete.`);
     if (!solicitacao) return null;
     return {
       solicitacao,
       transportadora: stringValue(getCell(row, ["transportadora", "fornecedor"])),
       origem: stringValue(getCell(row, ["origem", "localorigem"])),
       destino: stringValue(getCell(row, ["destino", "localdestino"])),
-      valor: numberValue(getCell(row, ["valor", "valordofrete"])),
+      valor: Number.isFinite(valor) ? valor : 0,
       dataSolicitacao: dateValue(getCell(row, ["datasolicitacao", "data"])),
       responsavel: stringValue(getCell(row, ["responsavel", "solicitante"])),
       status: status as FreightStatus,
