@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { listFreights, upsertFreights, updateFreightStatus, type FreightStatus } from "@/lib/db";
-import { canManageFreights, hasValidOrigin, isAuthorized } from "@/lib/auth";
+import { canManageFreights, getSessionUser, hasValidOrigin, isAuthorized } from "@/lib/auth";
 import { parseFreightSpreadsheet } from "@/lib/spreadsheet";
 
 export const runtime = "nodejs";
@@ -19,11 +20,27 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
-  if (!canManageFreights(request)) return NextResponse.json({ error: "Seu nível de acesso permite apenas consultar os fretes." }, { status: 403 });
   if (!hasValidOrigin(request)) {
     return NextResponse.json({ error: "Origem da requisição não autorizada." }, { status: 403 });
   }
   try {
+    if (request.headers.get("content-type")?.includes("application/json")) {
+      const user = getSessionUser(request);
+      if (!user) return NextResponse.json({ error: "Sessão expirada." }, { status: 401 });
+      const body = await request.json();
+      const transportadora = String(body?.transportadora ?? "").trim();
+      const origem = String(body?.origem ?? "").trim();
+      const destino = String(body?.destino ?? "").trim();
+      const valor = Number(body?.valor);
+      const observacoes = String(body?.observacoes ?? "").trim();
+      if (!transportadora || !origem || !destino || !Number.isFinite(valor) || valor <= 0) return NextResponse.json({ error: "Preencha transportadora, origem, destino e um valor válido." }, { status: 400 });
+      if (transportadora.length > 160 || origem.length > 160 || destino.length > 160 || observacoes.length > 2000) return NextResponse.json({ error: "Um dos campos ultrapassou o limite permitido." }, { status: 400 });
+      const solicitacao = "SOL-" + new Date().getFullYear() + "-" + randomUUID().slice(0, 8).toUpperCase();
+      const today = new Date().toISOString().slice(0, 10);
+      const result = upsertFreights([{ solicitacao, transportadora, origem, destino, valor, dataSolicitacao: today, responsavel: user.displayName, status: "Pendente", dataAtualizacao: today, observacoes }]);
+      return NextResponse.json({ record: result.records.find(item => item.solicitacao === solicitacao) }, { status: 201 });
+    }
+    if (!canManageFreights(request)) return NextResponse.json({ error: "Seu nível de acesso não permite importar planilhas." }, { status: 403 });
     const form = await request.formData();
     const file = form.get("file");
     if (!file || typeof file === "string") {
