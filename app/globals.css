@@ -842,7 +842,7 @@ footer span:last-child{color:#91a598!important;letter-spacing:1px!important}
   background:linear-gradient(145deg,#102b1b,#07130c)!important;
   box-shadow:0 0 0 5px #36b96b18,0 9px 22px #0009!important;
   transform:translate(-50%,-50%)!important;
-  animation:webler-truck-original 7s ease-in-out infinite alternate!important;
+  animation:webler-truck-original 14s ease-in-out infinite alternate!important;
   animation-play-state:running!important;
   will-change:left!important;
 }
@@ -859,7 +859,7 @@ footer span:last-child{color:#91a598!important;letter-spacing:1px!important}
 .freight-hero .hero-truck-icon .hero-wheel-spin{
   transform-box:fill-box!important;
   transform-origin:center!important;
-  animation:webler-wheel-original .55s linear infinite!important;
+  animation:webler-wheel-original 1.8s linear infinite!important;
   animation-play-state:running!important;
 }
 @keyframes webler-wheel-original{
@@ -867,7 +867,7 @@ footer span:last-child{color:#91a598!important;letter-spacing:1px!important}
   to{transform:rotate(360deg)}
 }
 html[data-motion="false"] .freight-hero .hero-route-line .hero-truck-icon{
-  animation:webler-truck-original 7s ease-in-out infinite alternate!important;
+  animation:webler-truck-original 14s ease-in-out infinite alternate!important;
 }
 html[data-motion="false"] .freight-hero .hero-truck-icon .hero-wheel-spin{
   animation:webler-wheel-original .55s linear infinite!important;
