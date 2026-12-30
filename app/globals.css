@@ -706,3 +706,71 @@ footer span:last-child{color:#91a598!important;letter-spacing:1px!important}
 .freight-detail-notes p{font-size:11px!important;color:#bdc9c0!important}
 @media(max-width:900px){.content{padding:24px 20px}.freight-hero{grid-template-columns:1fr!important}.freight-hero-visual{max-width:none!important}}
 @media(max-width:700px){.sidebar{width:260px}.topbar{height:58px;padding:0 14px}.content{padding:20px 13px}.page-heading{gap:14px}.metric-grid{gap:8px!important}.metric{padding:13px!important;min-height:102px!important}.metric>strong{font-size:20px!important}.freight-hero{padding:18px!important}.freight-hero-visual{padding:12px!important}.panel-heading{padding:14px!important}footer{line-height:1.6;gap:7px;flex-direction:column;align-items:flex-start}}
+
+
+/* WEBLER UI refinement — visual system v3 */
+.shell{min-height:100vh;background:#0a100c!important}
+.sidebar{position:fixed!important;inset:0 auto 0 0!important;z-index:30!important;width:252px!important;background:#0c1410!important;border-right:1px solid #24352a!important}
+.main{margin-left:252px!important;min-width:0!important}
+.topbar{position:sticky!important;top:0!important;z-index:20!important;height:64px!important;background:rgba(12,20,15,.94)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid #24352a!important}
+.content{width:100%!important;max-width:1540px!important;margin:0 auto!important;padding:30px clamp(18px,2.4vw,38px) 22px!important}
+.brand{min-height:58px!important}
+.sidebar-webler-logo{width:38px!important;height:38px!important}
+.workspace{margin-top:10px!important}
+.nav-item{margin:3px 0!important;transition:background .16s ease,color .16s ease,border-color .16s ease!important}
+.nav-item:hover{background:#17251b!important;color:#e5f0e8!important}
+.nav-item.active{box-shadow:inset 3px 0 #55b978!important;background:#18291e!important;border-color:#294b34!important}
+.page-heading{padding:0 0 17px!important;border-bottom:1px solid #25362a!important;margin-bottom:18px!important}
+.page-heading h1{font-size:26px!important;font-weight:700!important;letter-spacing:-.8px!important}
+.page-heading p{max-width:640px!important;font-size:12px!important;color:#9eada2!important}
+.heading-actions{align-self:center!important}
+.freight-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:156px!important;grid-template-columns:minmax(220px,.82fr) minmax(390px,1.18fr)!important;padding:19px 23px!important;border-radius:9px!important;background:linear-gradient(112deg,#14251a 0%,#102017 48%,#0d1711 100%)!important}
+.freight-hero:after{content:"";position:absolute;z-index:-1;right:-80px;top:-145px;width:360px;height:360px;border:1px solid #4d8b5d22;border-radius:50%;box-shadow:0 0 0 35px #4d8b5d0c,0 0 0 70px #4d8b5d08;pointer-events:none}
+.freight-hero-copy h2{max-width:370px!important;font-size:clamp(22px,2vw,29px)!important;font-weight:700!important}
+.freight-hero-visual{position:relative!important;z-index:1!important;min-height:120px!important;border-radius:7px!important;background:linear-gradient(145deg,#0d1911,#101d14)!important}
+.hero-route-line{flex:1!important}
+.freight-hero .hero-route .hero-route-line .hero-truck-icon{border-radius:8px!important;border-color:#4d9665!important;background:#14271a!important}
+.hero-visual-top,.hero-visual-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important}
+.hero-visual-top>span{color:#a8b9ac!important}
+.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.metric{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:118px!important;padding:16px 17px!important;background:#101913!important;border:1px solid #293a2f!important;border-radius:8px!important}
+.metric-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.metric-top>span{font-size:10px!important;font-weight:600!important;color:#a8b6ab!important}
+.metric>strong{font-size:clamp(20px,1.8vw,26px)!important;line-height:1.25!important;overflow-wrap:anywhere!important;font-variant-numeric:tabular-nums!important}
+.metric small{margin-top:auto!important;padding-top:5px!important}
+.home-filter-toolbar{display:flex!important;align-items:center!important;gap:10px!important}
+.home-filter-toolbar .search{flex:1 1 420px!important;min-width:190px!important}
+.filter-wrap{flex:0 0 170px!important}
+.home-filter-count{white-space:nowrap!important;padding:0 5px!important}
+.analytics-card{min-width:0!important}
+.status-chart-label,.chart-footnote{font-variant-numeric:tabular-nums!important}
+.panel{margin-top:18px!important}
+.panel-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:15px!important}
+.panel-heading h2{font-size:15px!important;font-weight:700!important}
+.table-wrap{width:100%!important;overflow:auto!important;overscroll-behavior-inline:contain!important}
+.table-wrap table{width:100%!important;min-width:900px!important}
+.table-wrap thead{position:sticky!important;top:0!important;z-index:2!important}
+.table-wrap th{white-space:nowrap!important}
+.table-wrap td{vertical-align:middle!important;line-height:1.45!important}
+.freight-click-row{cursor:pointer!important;transition:background .12s ease!important}
+.freight-click-row:focus-visible{outline:2px solid #65c98a!important;outline-offset:-2px!important}
+.route{gap:7px!important;white-space:nowrap!important}
+.route-arrow{color:#6cba85!important}
+.status-select{max-width:130px!important;min-width:105px!important}
+.table-footer{display:flex!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important}
+.bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.info-card{align-items:center!important;min-width:0!important}
+.info-card p{max-width:540px!important}
+.notice{border-radius:6px!important;border:1px solid #3a6547!important;background:#14271a!important;color:#d8ecdd!important}
+.freight-modal-backdrop{backdrop-filter:blur(5px)!important}
+.freight-detail-modal{width:min(680px,calc(100vw - 30px))!important;max-height:min(88vh,820px)!important;overflow:auto!important;padding:24px!important}
+.freight-detail-status{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:15px!important;padding:15px 0!important}
+.freight-detail-status>strong{font-size:23px!important;font-variant-numeric:tabular-nums!important;color:#e9f2eb!important}
+.freight-detail-grid{gap:9px!important}
+.freight-detail-grid>div{min-height:65px!important;padding:12px!important}
+.freight-detail-grid b{overflow-wrap:anywhere!important}
+.freight-detail-actions{display:flex!important;justify-content:flex-end!important;gap:9px!important;padding-top:18px!important}
+@media(max-width:1100px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.freight-hero{grid-template-columns:1fr!important}.freight-hero-visual{max-width:none!important}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%)!important;transition:transform .2s ease!important}.sidebar.open{transform:translateX(0)!important}.main{margin-left:0!important}.topbar{padding:0 15px!important}.content{padding:20px 13px!important}.page-heading{align-items:flex-start!important;flex-direction:column!important}.heading-actions{width:100%!important;justify-content:flex-start!important}.home-filter-toolbar{flex-wrap:wrap!important}.home-filter-toolbar .search{flex-basis:100%!important}.filter-wrap{flex:1 1 145px!important}.home-filter-count{margin-left:auto!important}.bottom-grid{grid-template-columns:1fr!important}}
+@media(max-width:480px){.metric-grid{gap:8px!important}.metric{min-height:108px!important;padding:12px!important}.metric-top>span{font-size:9px!important}.metric>strong{font-size:19px!important}.freight-hero{padding:16px!important}.freight-hero-copy h2{font-size:22px!important}.freight-hero-visual{padding:10px!important}.hero-route{gap:5px!important}.freight-detail-modal{padding:17px!important}.freight-detail-grid{grid-template-columns:1fr 1fr!important}}
+@media(prefers-reduced-motion:reduce){.nav-item,.freight-click-row{transition:none!important}}
