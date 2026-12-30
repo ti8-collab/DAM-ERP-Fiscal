@@ -324,7 +324,7 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
 /* Caminhão original: deslocamento real de ponta a ponta da faixa de rota. */
 .hero-route-line{position:relative;min-width:0;overflow:visible}
 .hero-truck-icon{--truck-width:76px;position:absolute;left:0;top:50%;z-index:3;transform:translateY(-50%);width:var(--truck-width);height:49px;display:grid;place-items:center;border:1px solid #56bd7b;border-radius:9px;background:linear-gradient(145deg,#102b1b,#07130c);box-shadow:0 0 0 4px #36b96b12,0 7px 18px #0008;overflow:visible;animation:hero-truck-drive 5s linear infinite alternate!important;will-change:left}
-.hero-truck-icon svg{width:69px;height:39px;display:block;filter:drop-shadow(0 2px 3px #0008)}
+.hero-truck-icon svg,.hero-truck-icon img{width:69px;height:39px;display:block;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
 @keyframes hero-truck-drive{
   from{left:0;transform:translateY(-50%)}
   to{left:calc(100% - var(--truck-width));transform:translateY(-50%)}
