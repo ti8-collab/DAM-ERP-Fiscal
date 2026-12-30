@@ -774,3 +774,16 @@ footer span:last-child{color:#91a598!important;letter-spacing:1px!important}
 @media(max-width:760px){.sidebar{transform:translateX(-100%)!important;transition:transform .2s ease!important}.sidebar.open{transform:translateX(0)!important}.main{margin-left:0!important}.topbar{padding:0 15px!important}.content{padding:20px 13px!important}.page-heading{align-items:flex-start!important;flex-direction:column!important}.heading-actions{width:100%!important;justify-content:flex-start!important}.home-filter-toolbar{flex-wrap:wrap!important}.home-filter-toolbar .search{flex-basis:100%!important}.filter-wrap{flex:1 1 145px!important}.home-filter-count{margin-left:auto!important}.bottom-grid{grid-template-columns:1fr!important}}
 @media(max-width:480px){.metric-grid{gap:8px!important}.metric{min-height:108px!important;padding:12px!important}.metric-top>span{font-size:9px!important}.metric>strong{font-size:19px!important}.freight-hero{padding:16px!important}.freight-hero-copy h2{font-size:22px!important}.freight-hero-visual{padding:10px!important}.hero-route{gap:5px!important}.freight-detail-modal{padding:17px!important}.freight-detail-grid{grid-template-columns:1fr 1fr!important}}
 @media(prefers-reduced-motion:reduce){.nav-item,.freight-click-row{transition:none!important}}
+
+/* Formulários de solicitação e aprovação — identidade Webler */
+.freight-request-form{padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.form-field{display:flex;flex-direction:column;gap:8px;color:#aebdb1;font-size:11px;font-weight:650}
+.form-field input,.form-field textarea{width:100%;box-sizing:border-box;border:1px solid #304336;border-radius:6px;background:#0d1710;color:#e6eee8;padding:12px 13px;font:inherit;font-size:13px;outline:none}
+.form-field input:focus,.form-field textarea:focus{border-color:#55b978;box-shadow:0 0 0 3px #55b97820}
+.form-field input::placeholder,.form-field textarea::placeholder{color:#68786c}
+.form-field textarea{resize:vertical;min-height:100px}
+.form-field.full,.request-submit{grid-column:1/-1}
+.request-submit{display:flex;justify-content:flex-end;align-items:center;gap:14px;flex-wrap:wrap;padding-top:4px}
+.request-submit>span{margin-right:auto;font-size:12px}
+.approval-actions{display:flex;gap:7px;white-space:nowrap}
+@media(max-width:650px){.freight-request-form{grid-template-columns:1fr;padding:16px}.form-field.full,.request-submit{grid-column:1}.approval-actions{flex-direction:column}.approval-actions .btn{justify-content:center}}
