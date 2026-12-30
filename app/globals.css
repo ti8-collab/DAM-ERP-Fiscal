@@ -535,3 +535,16 @@ html[data-theme="light"] .login-pro-logo-wrap{background:linear-gradient(145deg,
  .freight-hero .hero-route .hero-route-line .hero-truck-icon{--truck-width:76px!important;width:var(--truck-width)!important;height:52px!important}
 
 }
+
+
+/* Rotação contínua explícita dos cubos das duas rodas do caminhão */
+.freight-hero .hero-truck-icon .hero-wheel-spin{
+  transform-box:fill-box!important;
+  transform-origin:center!important;
+  animation:webler-wheel-spin .55s linear infinite!important;
+  animation-play-state:running!important;
+}
+@keyframes webler-wheel-spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
