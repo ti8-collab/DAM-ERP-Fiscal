@@ -886,3 +886,40 @@ footer span:last-child{color:#91a598!important;letter-spacing:1px!important}
     height:68px!important;
   }
 }
+
+
+/* WEBLER — elemento fotográfico estático, sem herdar animações do caminhão antigo */
+.freight-hero .hero-route-line .hero-truck-photo{
+  position:absolute!important;
+  z-index:12!important;
+  left:50%!important;
+  right:auto!important;
+  top:50%!important;
+  width:154px!important;
+  height:88px!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:translate(-50%,-50%)!important;
+  animation:none!important;
+  transition:none!important;
+}
+.freight-hero .hero-route-line .hero-truck-photo img{
+  display:block!important;
+  width:154px!important;
+  height:88px!important;
+  object-fit:contain!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+}
+@media(max-width:560px){
+  .freight-hero .hero-route-line .hero-truck-photo,
+  .freight-hero .hero-route-line .hero-truck-photo img{
+    width:112px!important;
+    height:68px!important;
+  }
+}
